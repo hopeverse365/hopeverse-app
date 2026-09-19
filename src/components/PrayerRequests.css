@@ -1,0 +1,72 @@
+.pw-wall {
+  margin-top: 30px;
+}
+
+.pw-wall-heading {
+  font-family: 'Georgia', serif;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: #f2ede4;
+  margin-bottom: 20px;
+}
+
+.pw-loading {
+  color: #cfc9bd;
+}
+
+.pw-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 4px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.pw-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pw-card-title {
+  font-family: 'Georgia', serif;
+  font-size: 18px;
+  color: #f2ede4;
+}
+
+.pw-card-meta {
+  font-size: 12px;
+  color: #8a8378;
+  letter-spacing: 0.5px;
+}
+
+.pw-card-details {
+  color: #cfc9bd;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.pw-pray-btn {
+  background: transparent;
+  border: 1px solid #3a3a3a;
+  color: #cfc9bd;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.pw-pray-btn:hover {
+  border-color: #f2ede4;
+  color: #f2ede4;
+}
+
+.pw-pray-btn.active {
+  background: #f2ede4;
+  color: #121212;
+  border-color: #f2ede4;
+}

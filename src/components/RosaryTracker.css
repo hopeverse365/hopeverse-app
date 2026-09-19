@@ -1,0 +1,166 @@
+.rosary-page {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #121212;
+  color: #f2ede4;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.rosary-topbar {
+  padding: 28px 24px 20px;
+  text-align: center;
+  border-bottom: 1px solid #202020;
+}
+
+.rosary-back {
+  position: absolute;
+  top: 30px;
+  left: 24px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: #7a7568;
+  cursor: pointer;
+}
+
+.rosary-prompt {
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7a7568;
+  margin-bottom: 10px;
+}
+
+.rosary-input {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  display: block;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #2a2a2a;
+  color: #f2ede4;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  text-align: center;
+  padding: 8px 4px;
+}
+
+.rosary-input:focus {
+  outline: none;
+  border-bottom-color: #f2ede4;
+}
+
+.rosary-input::placeholder {
+  color: #55503f;
+  font-style: italic;
+}
+
+.rosary-who-echo {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: #9c9689;
+  min-height: 1em;
+}
+
+.rosary-strand {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rosary-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: #232323;
+  transform: translateX(-50%);
+}
+
+.rosary-steps {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: 0 40px;
+}
+
+.rosary-step {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  padding: 0 30px;
+}
+
+.rosary-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f2ede4;
+  margin: 0 auto 22px;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.rosary-step-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.55;
+}
+
+.rosary-step-ref {
+  margin-top: 16px;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7a7568;
+}
+
+.rosary-footer {
+  padding: 24px 24px 40px;
+  text-align: center;
+}
+
+.rosary-hint {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: #55503f;
+}
+
+.rosary-progress {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: #55503f;
+}
+
+.rosary-continue {
+  margin-top: 18px;
+  background: transparent;
+  border: 1px solid #3a3a3a;
+  color: #9c9689;
+  padding: 10px 26px;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.rosary-continue:hover {
+  border-color: #f2ede4;
+  color: #f2ede4;
+}
+
+.rosary-continue:disabled {
+  opacity: 0.3;
+  cursor: default;
+}

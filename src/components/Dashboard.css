@@ -1,0 +1,312 @@
+.dash-page {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #121212;
+  color: #f2ede4;
+}
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 60px;
+}
+
+.dash-logo {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 300;
+  letter-spacing: 3px;
+  font-size: 1.1rem;
+  color: #f2ede4;
+}
+
+.dash-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.dash-nav a {
+  text-decoration: none;
+  color: #9c9689;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  font-weight: 300;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.dash-nav a:hover {
+  color: #f2ede4;
+}
+
+.dash-verse-section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 100px 40px 140px;
+  text-align: center;
+}
+
+.dash-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+
+.dash-mode-label {
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #55503f;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.dash-mode-label.active {
+  color: #f2ede4;
+}
+
+.dash-mode-track {
+  width: 38px;
+  height: 20px;
+  border: 1px solid #3a3a3a;
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.dash-mode-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f2ede4;
+  transition: transform 0.3s ease;
+}
+
+.dash-mode-thumb.right {
+  transform: translateX(18px);
+}
+
+.dash-verse {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 2.1rem;
+  line-height: 1.5;
+  color: #f2ede4;
+}
+
+.dash-verse-ref {
+  margin-top: 28px;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #7a7568;
+  font-weight: 400;
+}
+
+.dash-reminders {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 40px 40px;
+  text-align: center;
+}
+
+.dash-reminders-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dash-reminders-label {
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  color: #cfc9bd;
+}
+
+.dash-reminders-note {
+  font-size: 0.78rem;
+  color: #7a7568;
+  max-width: 420px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.dash-mode-track.busy {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.dash-links {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 40px 140px;
+}
+
+.dash-link-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 28px 0;
+  border-top: 1px solid #232323;
+  cursor: pointer;
+}
+
+.dash-link-row:last-child {
+  border-bottom: 1px solid #232323;
+}
+
+.dash-link-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.4rem;
+  color: #f2ede4;
+}
+
+.dash-link-desc {
+  font-size: 0.8rem;
+  color: #7a7568;
+  letter-spacing: 0.3px;
+  max-width: 320px;
+  text-align: right;
+}
+
+.dash-subscribe {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 40px 120px;
+  text-align: center;
+}
+
+.dash-subscribe-active {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: #9c9689;
+}
+
+.dash-subscribe-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: #f2ede4;
+  margin-bottom: 12px;
+}
+
+.dash-subscribe-copy {
+  font-size: 0.9rem;
+  color: #9c9689;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.dash-subscribe-transparency {
+  font-size: 0.78rem;
+  letter-spacing: 0.3px;
+  color: #7a7568;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.dash-billing-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.dash-price-block {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.dash-price-badge {
+  display: inline-block;
+  background-color: #f2ede4;
+  color: #121212;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.dash-price-amount {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: 2.4rem;
+  color: #f2ede4;
+}
+
+.dash-price-amount span {
+  font-size: 1rem;
+  color: #9c9689;
+  font-family: inherit;
+}
+
+.dash-price-sub {
+  font-size: 0.85rem;
+  color: #9c9689;
+  margin-top: 4px;
+}
+
+.dash-subscribe-button {
+  background-color: #f2ede4;
+  border: 1px solid #f2ede4;
+  color: #121212;
+  padding: 14px 32px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dash-subscribe-button:hover {
+  background-color: transparent;
+  color: #f2ede4;
+}
+
+.dash-restore {
+  margin-top: 20px;
+  font-size: 0.78rem;
+  color: #7a7568;
+}
+
+.dash-subscribe-note {
+  margin-top: 16px;
+  font-size: 0.7rem;
+  letter-spacing: 0.2px;
+  color: #55503f;
+  line-height: 1.6;
+}
+
+.dash-restore a {
+  color: #9c9689;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .dash-header {
+    padding: 28px 24px;
+  }
+  .dash-nav {
+    gap: 18px;
+  }
+  .dash-verse {
+    font-size: 1.6rem;
+  }
+  .dash-link-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .dash-link-desc {
+    text-align: left;
+  }
+}

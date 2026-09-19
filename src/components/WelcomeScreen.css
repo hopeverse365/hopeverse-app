@@ -1,0 +1,43 @@
+.welcome-screen {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #121212;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.welcome-leaving {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.welcome-heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 300;
+  letter-spacing: 3px;
+  font-size: 2.5rem;
+  color: #f2ede4;
+  margin-bottom: 48px;
+}
+
+.welcome-button {
+  background-color: #f2ede4;
+  border: 1px solid #f2ede4;
+  color: #121212;
+  padding: 14px 32px;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.welcome-button:hover {
+  background-color: transparent;
+  color: #f2ede4;
+}

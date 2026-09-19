@@ -1,0 +1,32 @@
+.bible-search { display: flex; gap: 10px; margin-bottom: 30px; }
+.bible-search input { flex: 1; }
+.bible-search button { white-space: nowrap; }
+
+.bible-loading { color: #cfc9bd; }
+
+.bible-section-heading { font-family: 'Georgia', serif; font-weight: 300; letter-spacing: 1px; color: #f2ede4; margin: 20px 0 15px; }
+
+.bible-book-grid, .bible-chapter-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+
+.bible-book-btn { border-radius: 4px; padding: 10px 16px; font-size: 14px; }
+.bible-chapter-btn { width: 44px; height: 44px; padding: 0; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+
+.bible-back { border: none; background: none; color: #cfc9bd; padding: 0; margin-bottom: 15px; text-decoration: underline; letter-spacing: 0; }
+.bible-back:hover { background: none; color: #f2ede4; }
+
+.bible-verses { margin-top: 10px; }
+.bible-verse { line-height: 1.8; color: #f2ede4; padding: 6px 10px; border-radius: 4px; cursor: pointer; transition: background-color 0.2s ease; }
+.bible-verse:hover { background: #202020; }
+.bible-verse.highlighted { background: #3a3220; }
+.bible-verse.jump-target { outline: 1px solid #f2ede4; }
+.bible-verse-num { color: #8a8378; font-size: 12px; vertical-align: super; margin-right: 4px; }
+
+.bible-chapter-nav { display: flex; justify-content: space-between; margin-top: 30px; }
+
+.bible-signin-note { margin-top: 20px; color: #8a8378; font-size: 13px; }
+
+.bible-search-results { display: flex; flex-direction: column; gap: 12px; }
+.bible-search-result { padding: 14px; border: 1px solid #2a2a2a; border-radius: 4px; cursor: pointer; transition: background-color 0.2s ease; }
+.bible-search-result:hover { background: #202020; }
+.bible-search-ref { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #cfc9bd; margin-bottom: 6px; }
+.bible-search-snippet { color: #f2ede4; line-height: 1.6; }
