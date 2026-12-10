@@ -17,3 +17,16 @@ input, textarea, select { width: 100%; padding: 12px; background: #121212; borde
 .hero h1 { font-family: 'Georgia', serif; font-weight: 300; font-size: 44px; margin-bottom: 20px; letter-spacing: 1px; }
 .success-message { background: #1e2b20; color: #a8c9ab; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #2a3d2c; }
 .error-message { background: #2b1e1e; color: #c9a8a8; padding: 15px; border-radius: 4px; margin-bottom: 20px; border: 1px solid #3d2a2a; }
+@media (max-width: 640px) {
+  header { padding: 16px 0; }
+  .header-content { flex-wrap: wrap; gap: 10px 16px; }
+  .logo { font-size: 21px; letter-spacing: 1.5px; }
+  nav { gap: 8px 18px; flex-wrap: wrap; align-items: center; }
+  nav a { white-space: nowrap; font-size: 0.9rem; }
+  nav button { padding: 9px 18px; font-size: 0.85rem; white-space: nowrap; }
+}
+/* EN · ES language switch (i18n.js) */
+.lang-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; letter-spacing: 1.5px; color: #7a7568; }
+.lang-toggle button { background: none; border: none; padding: 4px 2px; border-radius: 0; font-size: 0.75rem; letter-spacing: 1.5px; color: #9c9689; }
+.lang-toggle button:hover { background: none; color: #f2ede4; }
+.lang-toggle button.active { color: #f2ede4; border-bottom: 1px solid #c9a96e; }

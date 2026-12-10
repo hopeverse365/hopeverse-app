@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkhopeverse_frontend=self.webpackChunkhopeverse_frontend||[]).push([[484],{484(e,s,n){n.d(s,{SplashScreenWeb:()=>a});var h=n(403);class a extends h.E_{async show(e){}async hide(e){}}}}]);
+//# sourceMappingURL=484.bc6e2ebc.chunk.js.map

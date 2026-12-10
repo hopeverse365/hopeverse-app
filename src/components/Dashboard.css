@@ -5,7 +5,43 @@
   color: #f2ede4;
 }
 
+.dash-hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 80px;
+}
+
+.dash-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: dash-hero-in 1.4s ease both;
+}
+
+/* The outgoing photo, held underneath while the new one fades in. */
+.dash-hero-bg.still {
+  animation: none;
+}
+
+.dash-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 18, 18, 0.6) 0%, rgba(18, 18, 18, 0.4) 40%, rgba(18, 18, 18, 0.75) 80%, #121212 100%);
+}
+
+@keyframes dash-hero-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 .dash-header {
+  /* App.css gives every <header> a solid sticky bar; these sit over a photo. */
+  position: relative;
+  top: auto;
+  background: transparent;
+  border-bottom: none;
+  z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -27,7 +63,7 @@
 
 .dash-nav a {
   text-decoration: none;
-  color: #9c9689;
+  color: #f2ede4;
   font-size: 0.85rem;
   letter-spacing: 1px;
   font-weight: 300;
@@ -40,6 +76,8 @@
 }
 
 .dash-verse-section {
+  position: relative;
+  z-index: 1;
   max-width: 720px;
   margin: 0 auto;
   padding: 100px 40px 140px;
@@ -98,6 +136,7 @@
   font-size: 2.1rem;
   line-height: 1.5;
   color: #f2ede4;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
 }
 
 .dash-verse-ref {
@@ -105,8 +144,190 @@
   font-size: 0.75rem;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #7a7568;
+  color: #cfc9bd;
   font-weight: 400;
+}
+
+.dash-verse-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.dash-save {
+  padding: 8px 20px;
+  font-size: 0.78rem;
+  border-color: rgba(242, 237, 228, 0.4);
+}
+
+.dash-save span {
+  margin-right: 4px;
+}
+
+.dash-save.saved {
+  border-color: #c9a96e;
+  color: #e6cf9f;
+}
+
+.dash-save.saved:hover {
+  background: #c9a96e;
+  color: #121212;
+}
+
+.dash-mode-label {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.dash-feel {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+  text-align: center;
+}
+
+.dash-feel-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.8rem;
+  color: #f2ede4;
+  margin-bottom: 24px;
+}
+
+.dash-feel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dash-feel-chip {
+  padding: 8px 18px;
+  font-size: 0.82rem;
+  letter-spacing: 0.5px;
+  border-color: #3a3a3a;
+  color: #cfc9bd;
+}
+
+.dash-feel-chip:hover {
+  border-color: #f2ede4;
+}
+
+.dash-feel-chip.more {
+  border-color: transparent;
+  color: #c9a96e;
+}
+
+.dash-feel-chip.more:hover {
+  background: transparent;
+  color: #e6cf9f;
+}
+
+.dash-reminder-times {
+  margin-top: 20px;
+}
+
+.dash-reminder-times .dash-reminders-note {
+  margin-bottom: 12px;
+}
+
+/* Reminder time picker (ReminderTimes.js) - always 12-hour AM/PM */
+.rt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.rt-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px 6px 16px;
+  border: 1px solid #3a3a3a;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  color: #f2ede4;
+}
+
+.rt-chip:only-child {
+  padding-right: 16px;
+}
+
+.rt-remove {
+  border: none;
+  padding: 0 6px;
+  font-size: 1rem;
+  line-height: 1;
+  color: #7a7568;
+  border-radius: 50%;
+}
+
+.rt-remove:hover {
+  background: transparent;
+  color: #f2ede4;
+}
+
+.rt-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.rt-picker select {
+  width: auto;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.rt-colon {
+  color: #7a7568;
+}
+
+.rt-save,
+.rt-cancel,
+.rt-add {
+  padding: 8px 18px;
+  font-size: 0.8rem;
+}
+
+.rt-save {
+  background: #f2ede4;
+  color: #121212;
+}
+
+.rt-cancel,
+.rt-add {
+  border-color: transparent;
+  color: #9c9689;
+}
+
+.rt-add {
+  color: #c9a96e;
+}
+
+.rt-cancel:hover,
+.rt-add:hover {
+  background: transparent;
+  color: #f2ede4;
+}
+
+.rt-note {
+  font-size: 0.78rem;
+  color: #7a7568;
 }
 
 .dash-reminders {
@@ -296,8 +517,20 @@
   .dash-header {
     padding: 28px 24px;
   }
+  .dash-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
   .dash-nav {
-    gap: 18px;
+    gap: 10px 18px;
+    flex-wrap: wrap;
+  }
+  .dash-verse-section {
+    padding: 60px 24px 90px;
+  }
+  .dash-feel {
+    padding: 0 24px 60px;
   }
   .dash-verse {
     font-size: 1.6rem;
@@ -308,5 +541,76 @@
   }
   .dash-link-desc {
     text-align: left;
+  }
+}
+
+/* Over the hero photo the dim inactive label needs more contrast. */
+.dash-hero .dash-mode-label {
+  color: #9c9689;
+}
+
+.dash-hero .dash-mode-label.active {
+  color: #f2ede4;
+}
+
+/* Content mix: Scripture / Faith Quotes / Everyday Inspiration (one at a time) */
+.dash-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 44px;
+}
+
+.dash-category {
+  padding: 6px 16px;
+  font-size: 0.7rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-color: rgba(242, 237, 228, 0.25);
+  color: #9c9689;
+  background: rgba(18, 18, 18, 0.25);
+}
+
+.dash-category:hover {
+  background: rgba(18, 18, 18, 0.25);
+  color: #f2ede4;
+}
+
+.dash-category.active,
+.dash-category.active:hover {
+  background: #c9a96e;
+  border-color: #c9a96e;
+  color: #121212;
+}
+
+.dash-nav .lang-toggle {
+  margin-left: 4px;
+  color: #f2ede4;
+}
+
+/* Sits over a photo, so match the nav links. The active language keeps its gold underline. */
+.dash-nav .lang-toggle button {
+  color: #f2ede4;
+}
+
+.dash-nav a {
+  white-space: nowrap;
+}
+
+.dash-header {
+  gap: 32px;
+}
+
+/* Nine menu items (longer in Spanish) don't fit beside the logo below ~1180px. */
+@media (max-width: 1180px) {
+  .dash-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .dash-nav {
+    flex-wrap: wrap;
+    gap: 10px 22px;
   }
 }

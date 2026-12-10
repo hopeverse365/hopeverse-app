@@ -25,6 +25,18 @@
   cursor: pointer;
 }
 
+/* On the reflection screen the back link gets its own row above the prompt;
+   pinned to the corner it sat on top of the prompt's first line on phones. */
+.rosary-page > .rosary-back {
+  position: static;
+  align-self: flex-start;
+  padding: 20px 24px 0;
+}
+
+.rosary-page > .rosary-back + .rosary-topbar {
+  padding-top: 14px;
+}
+
 .rosary-prompt {
   font-size: 0.72rem;
   letter-spacing: 1px;

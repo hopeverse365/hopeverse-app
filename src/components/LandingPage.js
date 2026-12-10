@@ -25,7 +25,7 @@ function LandingPage() {
         <div className="lp-cta">
           <button className="lp-btn-primary" onClick={() => navigate('/auth')}>Start Free Trial</button>
         </div>
-        <p className="lp-cta-note">3 free personalized messages. No credit card required.</p>
+        <p className="lp-cta-note">7 days of full access, no credit card required.</p>
         <p className="lp-help-line">
           In crisis or need someone to talk to? <a href="/help" onClick={(e) => { e.preventDefault(); navigate('/help'); }}>Get help right now</a>
         </p>
@@ -59,8 +59,8 @@ function LandingPage() {
           <div className="lp-pricing-grid">
             <div className="lp-plan">
               <div className="lp-plan-name">Free</div>
-              <div className="lp-plan-price">3 <span>free messages</span></div>
-              <p className="lp-plan-desc">Send 3 personalized scriptures on us. No credit card required.</p>
+              <div className="lp-plan-price">7 <span>day trial</span></div>
+              <p className="lp-plan-desc">Full access to the Bible, Rosary, and Prayer Wall for 7 days. No credit card required.</p>
             </div>
             <div className="lp-plan">
               <div className="lp-plan-name">Unlimited</div>
@@ -71,6 +71,9 @@ function LandingPage() {
                 <span className="lp-plan-badge">Save 48%</span>
               </div>
               <p className="lp-plan-desc">Unlimited personalized scriptures. Cancel anytime.</p>
+              <button className="lp-btn-secondary" style={{ marginTop: '12px' }} onClick={() => navigate('/auth?next=subscribe')}>
+                Skip the trial — Subscribe Now
+              </button>
             </div>
           </div>
           <p className="lp-pricing-note">Subscribe only if and when you decide to. Nothing is charged at signup.</p>

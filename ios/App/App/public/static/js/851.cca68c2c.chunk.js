@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkhopeverse_frontend=self.webpackChunkhopeverse_frontend||[]).push([[851],{851(e,a,r){r.d(a,{ShareWeb:()=>n});var t=r(403);class n extends t.E_{async canShare(){return"undefined"!==typeof navigator&&navigator.share?{value:!0}:{value:!1}}async share(e){if("undefined"===typeof navigator||!navigator.share)throw this.unavailable("Share API not available in this browser");return await navigator.share({title:e.title,text:e.text,url:e.url}),{}}}}}]);
+//# sourceMappingURL=851.cca68c2c.chunk.js.map
