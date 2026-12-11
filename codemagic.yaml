@@ -27,7 +27,12 @@ workflows:
           LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
           TF=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
           [ "$TF" -gt "$LATEST" ] 2>/dev/null && LATEST=$TF
-          agvtool new-version -all $((LATEST + 1))
+          NEXT=$((LATEST + 1))
+          # Codemagic's own build counter, in case the App Store lookup above returned nothing
+          [ "${PROJECT_BUILD_NUMBER:-0}" -gt "$NEXT" ] 2>/dev/null && NEXT=$PROJECT_BUILD_NUMBER
+          [ "$NEXT" -lt 2 ] && NEXT=2
+          echo "Using build number $NEXT"
+          agvtool new-version -all $NEXT
       - name: Build the app
         script: |
           xcode-project build-ipa \
