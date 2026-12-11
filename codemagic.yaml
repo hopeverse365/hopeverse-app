@@ -13,7 +13,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.hopeverse365.app
       vars:
-        APP_STORE_APPLE_ID: 0 # fill in the app's Apple ID number from App Store Connect
+        APP_STORE_APPLE_ID: 6846122620
       node: 22
       xcode: latest
     scripts:
