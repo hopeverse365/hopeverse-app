@@ -16,7 +16,6 @@ import Bible from './components/Bible';
 import Feel from './components/Feel';
 import Saved from './components/Saved';
 import VerseCard from './components/VerseCard';
-import TrialGate from './components/TrialGate';
 import { LangProvider } from './i18n';
 import { syncSubscription } from './subscription';
 import { isNative, onAppResume } from './native';
@@ -110,9 +109,9 @@ function App() {
                 }
               />
               <Route path="/send-scripture" element={<SendScripture user={user} />} />
-              <Route path="/prayer-requests" element={<TrialGate user={user}><PrayerRequests user={user} /></TrialGate>} />
-              <Route path="/rosary" element={<TrialGate user={user}><RosaryTracker user={user} /></TrialGate>} />
-              <Route path="/bible" element={<TrialGate user={user}><Bible user={user} /></TrialGate>} />
+              <Route path="/prayer-requests" element={<PrayerRequests user={user} />} />
+              <Route path="/rosary" element={<RosaryTracker user={user} />} />
+              <Route path="/bible" element={<Bible user={user} />} />
               <Route path="/feel" element={<Feel user={user} />} />
               <Route path="/saved" element={<Saved user={user} />} />
               <Route path="*" element={<Navigate to="/dashboard" />} />

@@ -3,9 +3,10 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { MOODS, getMood, matchFeeling, isCrisis, photoUrl, freshPhoto, moodPhoto } from '../moods';
 import { loadSaved, saveVerse, unsaveVerse, safeId } from '../saved';
 import { useLang, LangToggle, displayRef } from '../i18n';
-import { isSubscribed, paymentLink, restoreSubscription } from '../subscription';
+import { isSubscribed, startSubscription, restoreSubscription } from '../subscription';
 import './Feel.css';
-import { openExternal, isNative } from '../native';
+import { isNative } from '../native';
+import SubscriptionTerms from './SubscriptionTerms';
 
 const REFLECT_API = 'https://backend-six-umber-a9178a93vs.vercel.app/api/reflect';
 
@@ -161,8 +162,8 @@ function Feel({ user }) {
     }
   };
 
-  const handleSubscribe = (plan) => {
-    openExternal(paymentLink(plan, user));
+  const handleSubscribe = async (plan) => {
+    if ((await startSubscription(plan, user)) === 'active') setPaywall(false);
   };
 
   const handleRestore = async () => {
@@ -216,6 +217,7 @@ function Feel({ user }) {
               <button onClick={() => handleSubscribe('monthly')} data-track-conversion>{t('feel.subMonthly')}</button>
             </div>
             <p className="feel-paywall-note">{t('feel.subNote')}</p>
+            <SubscriptionTerms />
             <p className="feel-paywall-note">{t('sub.restoreAsk')} <a onClick={handleRestore}>{t('sub.restore')}</a></p>
             {restoreMessage && <p className="feel-paywall-note">{restoreMessage}</p>}
           </article>

@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { trackMessageCreated } from "../analytics";
 import { verseCardUrl } from "../verseCard";
 import { freshPhoto, photoUrl } from "../moods";
-import { isSubscribed, paymentLink } from "../subscription";
-import { openExternal } from '../native';
+import { isSubscribed, startSubscription } from "../subscription";
+import SubscriptionTerms from "./SubscriptionTerms";
 
 const API = "https://backend-six-umber-a9178a93vs.vercel.app/api/generate";
 
@@ -166,8 +166,8 @@ function SendScripture({ user }) {
     navigator.clipboard.writeText(finalMessage).then(() => setCopied(true));
   };
 
-  const handleSubscribe = () => {
-    openExternal(paymentLink(billing, user));
+  const handleSubscribe = async () => {
+    if ((await startSubscription(billing, user)) === 'active') setPaywall(false);
   };
 
   return (
@@ -212,20 +212,21 @@ function SendScripture({ user }) {
 
               {billing === "annual" ? (
                 <div style={{ marginTop: "16px" }}>
-                  <div style={{ display: "inline-block", background: "#f2ede4", color: "#121212", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase", padding: "4px 12px", borderRadius: "20px", marginBottom: "10px" }}>Save 48%</div>
-                  <div style={{ fontFamily: "Georgia, serif", fontSize: "2rem", color: "#f2ede4" }}>$49.99<span style={{ fontSize: "0.9rem", color: "#9c9689" }}>/year</span></div>
-                  <div style={{ fontSize: "0.8rem", color: "#9c9689", marginTop: "4px" }}>that's just $4.17/month</div>
+                  <div style={{ display: "inline-block", background: "#f2ede4", color: "#121212", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase", padding: "4px 12px", borderRadius: "20px", marginBottom: "10px" }}>Save 42%</div>
+                  <div style={{ fontFamily: "Georgia, serif", fontSize: "2rem", color: "#f2ede4" }}>$69.99<span style={{ fontSize: "0.9rem", color: "#9c9689" }}>/year</span></div>
+                  <div style={{ fontSize: "0.8rem", color: "#9c9689", marginTop: "4px" }}>that's just $5.83/month</div>
                 </div>
               ) : (
-                <div style={{ marginTop: "16px", fontFamily: "Georgia, serif", fontSize: "2rem", color: "#f2ede4" }}>$7.99<span style={{ fontSize: "0.9rem", color: "#9c9689" }}>/month</span></div>
+                <div style={{ marginTop: "16px", fontFamily: "Georgia, serif", fontSize: "2rem", color: "#f2ede4" }}>$9.99<span style={{ fontSize: "0.9rem", color: "#9c9689" }}>/month</span></div>
               )}
 
               <p style={{ marginTop: "15px", fontSize: "13px", color: "#888", lineHeight: "1.6" }}>
-                {billing === "annual" ? "Best value. Cancel anytime. No hidden fees." : "True $7.99 Month-to-Month Peace. Cancel anytime with one tap. No hidden annual traps."}
+                {billing === "annual" ? "Free for 7 days, then $69.99 a year. Renews automatically. Cancel anytime before the trial ends and you pay nothing." : "Free for 7 days, then $9.99 a month. Renews automatically. Cancel anytime before the trial ends and you pay nothing."}
               </p>
               <button style={{ marginTop: "20px" }} onClick={handleSubscribe} data-track-conversion>
-                {billing === "annual" ? "Subscribe — Best Value" : "Subscribe for $7.99/month"}
+                {billing === "annual" ? "Start 7-Day Free Trial" : "Start 7-Day Free Trial"}
               </button>
+              <SubscriptionTerms />
               <p style={{ marginTop: "16px", fontSize: "11px", color: "#555", lineHeight: "1.6" }}>
                 Price shown reflects current pricing and may change in the future. Existing subscribers will always be notified in advance of any change.
               </p>

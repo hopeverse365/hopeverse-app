@@ -23,9 +23,9 @@ function LandingPage() {
           share prayer requests, and take a quiet moment with the Rosary.
         </p>
         <div className="lp-cta">
-          <button className="lp-btn-primary" onClick={() => navigate('/auth')}>Start Free Trial</button>
+          <button className="lp-btn-primary" onClick={() => navigate('/auth')}>Get Started Free</button>
         </div>
-        <p className="lp-cta-note">7 days of full access, no credit card required.</p>
+        <p className="lp-cta-note">Free to use. Premium has a 7-day free trial.</p>
         <p className="lp-help-line">
           In crisis or need someone to talk to? <a href="/help" onClick={(e) => { e.preventDefault(); navigate('/help'); }}>Get help right now</a>
         </p>
@@ -59,24 +59,24 @@ function LandingPage() {
           <div className="lp-pricing-grid">
             <div className="lp-plan">
               <div className="lp-plan-name">Free</div>
-              <div className="lp-plan-price">7 <span>day trial</span></div>
-              <p className="lp-plan-desc">Full access to the Bible, Rosary, and Prayer Wall for 7 days. No credit card required.</p>
+              <div className="lp-plan-price">$0<span> always</span></div>
+              <p className="lp-plan-desc">The Bible, Rosary, Prayer Wall, candles and a daily verse. Free forever, no card needed.</p>
             </div>
             <div className="lp-plan">
-              <div className="lp-plan-name">Unlimited</div>
-              <div className="lp-plan-price">$7.99<span>/month</span></div>
+              <div className="lp-plan-name">Premium</div>
+              <div className="lp-plan-price">$9.99<span>/month</span></div>
               <div className="lp-plan-or">or</div>
               <div className="lp-plan-price">
-                $49.99<span>/year</span>
-                <span className="lp-plan-badge">Save 48%</span>
+                $69.99<span>/year</span>
+                <span className="lp-plan-badge">Save 42%</span>
               </div>
-              <p className="lp-plan-desc">Unlimited personalized scriptures. Cancel anytime.</p>
+              <p className="lp-plan-desc">Unlimited personalized scriptures to send and a verse for every feeling. 7 days free, then billed automatically. Cancel anytime.</p>
               <button className="lp-btn-secondary" style={{ marginTop: '12px' }} onClick={() => navigate('/auth?next=subscribe')}>
-                Skip the trial — Subscribe Now
+                Start 7-Day Free Trial
               </button>
             </div>
           </div>
-          <p className="lp-pricing-note">Subscribe only if and when you decide to. Nothing is charged at signup.</p>
+          <p className="lp-pricing-note">Creating an account is free. Premium starts with 7 free days; cancel before they end and you pay nothing.</p>
         </div>
         <div className="card" style={{ textAlign: 'center' }}>
           <h2>Join thousands finding hope through scripture</h2>

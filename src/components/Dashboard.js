@@ -2,14 +2,15 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getAuth, signOut } from 'firebase/auth';
 import { isPushSupported, enablePush, disablePush, savePushPrefs, loadPushState, DEFAULT_REMINDER_TIMES } from '../push';
-import { isNative, openExternal } from '../native';
+import { isNative } from '../native';
 import DeleteAccount from './DeleteAccount';
+import SubscriptionTerms from './SubscriptionTerms';
 import { MOODS, PHOTO_POOL, photoUrl, freshPhoto } from '../moods';
 import { safeId, saveVerse, unsaveVerse, loadSaved } from '../saved';
 import { CATEGORIES, dashboardPool, loadCategories, storeCategories, loadPosition, storePosition } from '../dailyContent';
 import { useLang, LangToggle, displayRef } from '../i18n';
 import ReminderTimes from './ReminderTimes';
-import { isSubscribed, paymentLink, restoreSubscription, SUBSCRIPTION_CHANGED } from '../subscription';
+import { isSubscribed, startSubscription, restoreSubscription, SUBSCRIPTION_CHANGED } from '../subscription';
 import './Dashboard.css';
 
 const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -196,8 +197,9 @@ function Dashboard({ user, audioRef }) {
     navigate('/');
   };
 
-  const handleSubscribe = () => {
-    openExternal(paymentLink(billing, user));
+  const handleSubscribe = async () => {
+    await startSubscription(billing, user);
+    setSubscribed(isSubscribed());
   };
 
   // Someone who clicked "Skip the trial — Subscribe Now" on the landing page arrives here
@@ -207,7 +209,7 @@ function Dashboard({ user, audioRef }) {
     if (subscribed) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get('subscribe') === '1') {
-      openExternal(paymentLink(billing, user));
+      startSubscription(billing, user);
     }
   }, []);
 
@@ -346,12 +348,12 @@ function Dashboard({ user, audioRef }) {
             {billing === 'annual' ? (
               <div className="dash-price-block">
                 <div className="dash-price-badge">{t('sub.badge')}</div>
-                <div className="dash-price-amount">$49.99<span>{t('sub.perYear')}</span></div>
+                <div className="dash-price-amount">$69.99<span>{t('sub.perYear')}</span></div>
                 <div className="dash-price-sub">{t('sub.annualSub')}</div>
               </div>
             ) : (
               <div className="dash-price-block">
-                <div className="dash-price-amount">$7.99<span>{t('sub.perMonth')}</span></div>
+                <div className="dash-price-amount">$9.99<span>{t('sub.perMonth')}</span></div>
               </div>
             )}
 
@@ -361,6 +363,7 @@ function Dashboard({ user, audioRef }) {
             <button className="dash-subscribe-button" onClick={handleSubscribe} data-track-conversion>
               {billing === 'annual' ? t('sub.annualButton') : t('sub.monthlyButton')}
             </button>
+            <SubscriptionTerms />
             <p className="dash-subscribe-note">{t('sub.priceNote')}</p>
             <p className="dash-restore">
               {t('sub.restoreAsk')} <a onClick={handleRestore}>{t('sub.restore')}</a>

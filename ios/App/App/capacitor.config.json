@@ -25,6 +25,7 @@
 		"LocalNotificationsPlugin",
 		"SharePlugin",
 		"SplashScreenPlugin",
-		"StatusBarPlugin"
+		"StatusBarPlugin",
+		"NativePurchasesPlugin"
 	]
 }

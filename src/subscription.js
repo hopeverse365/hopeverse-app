@@ -1,11 +1,14 @@
+import { isNative, openExternal } from './native';
+import { hasAppleEntitlement, buyApple, restoreApple } from './iap';
+
 const API = 'https://backend-six-umber-a9178a93vs.vercel.app/api/subscription';
 const PAYMENT_LINKS = {
   annual: 'https://buy.stripe.com/dRm00kdn4cVMdrNgRnds402',
   monthly: 'https://buy.stripe.com/cNieVe82K3lcgDZdFbds401',
 };
-const TRIAL_DAYS = 7;
 const FLAG_KEY = 'hopeverse_subscribed';
 const VERIFIED_KEY = 'hopeverse_verified_uid'; // the account the server last confirmed had paid
+const APPLE_KEY = 'hopeverse_apple_active'; // this iPhone's access came from an Apple subscription
 const GRACE_KEY = 'hopeverse_legacy_grace_until';
 const GRACE_MS = 30 * 24 * 60 * 60 * 1000;
 export const SUBSCRIPTION_CHANGED = 'hopeverse-subscription-changed';
@@ -29,19 +32,6 @@ function setSubscribed(value) {
   if (isSubscribed() === value) return;
   write(FLAG_KEY, value ? 'yes' : null);
   window.dispatchEvent(new Event(SUBSCRIPTION_CHANGED));
-}
-
-// Everything free-forever (Bible, Rosary, Prayer Wall) is only free for the first 7 days
-// after signup; after that, it's subscribers only, same as Send Scripture and Feel always were.
-export function isTrialActive(user) {
-  const created = user && user.metadata && user.metadata.creationTime;
-  if (!created) return false; // no signup date on record, don't give free access by accident
-  const ageMs = Date.now() - new Date(created).getTime();
-  return ageMs < TRIAL_DAYS * 24 * 60 * 60 * 1000;
-}
-
-export function hasFullAccess(user) {
-  return isSubscribed() || isTrialActive(user);
 }
 
 // The uid tells the webhook which account paid, even if the card's email is different.
@@ -69,7 +59,26 @@ async function fetchStatus(user) {
 // Asks the server and updates this browser. Access only goes away on a definite "not paid"
 // from Stripe, never because the check itself failed.
 export async function syncSubscription(user) {
+  // iPhone app: an Apple subscription (or its free trial) unlocks Premium on its own.
+  let appleLapsed = false;
+  if (isNative) {
+    const apple = await hasAppleEntitlement();
+    if (apple === true) {
+      write(APPLE_KEY, 'yes');
+      setSubscribed(true);
+      return { active: true, verification: 'verified', source: 'apple' };
+    }
+    if (apple === false && read(APPLE_KEY)) {
+      write(APPLE_KEY, null);
+      appleLapsed = true;
+    }
+  }
   const result = await fetchStatus(user);
+  if (!result.active && appleLapsed && !read(VERIFIED_KEY)) {
+    // The Apple subscription ended and there's no paid website subscription either.
+    setSubscribed(false);
+    return result;
+  }
   if (result.active) {
     write(VERIFIED_KEY, user.uid);
     write(GRACE_KEY, null);
@@ -96,6 +105,7 @@ export async function syncSubscription(user) {
 
 // "Restore my subscription": the same check, plus the answer for the person who asked.
 export async function restoreSubscription(user) {
+  if (isNative) await restoreApple();
   const result = await syncSubscription(user);
   if (result.active) return 'restored';
   if (result.verification === 'verified') return 'not_found';
@@ -120,4 +130,19 @@ export async function confirmCheckout(user, attempts = 8, delayMs = 2500) {
     await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
   return 'pending';
+}
+
+// The Subscribe / Start Free Trial buttons. On the iPhone this shows Apple's payment sheet
+// and resolves 'active', 'cancelled' or 'error'; on the website it opens Stripe checkout.
+export async function startSubscription(plan, user) {
+  if (isNative) {
+    const result = await buyApple(plan);
+    if (result === 'active') {
+      write(APPLE_KEY, 'yes');
+      setSubscribed(true);
+    }
+    return result;
+  }
+  openExternal(paymentLink(plan, user));
+  return 'redirect';
 }
