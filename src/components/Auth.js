@@ -8,7 +8,10 @@ function Auth() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
-  const [isSignUp, setIsSignUp] = useState(true);
+  // /auth?mode=signin opens straight on Sign In (the landing page's "Sign In" buttons use it).
+  const [isSignUp, setIsSignUp] = useState(
+    () => new URLSearchParams(window.location.search).get('mode') !== 'signin'
+  );
   const [error, setError] = useState('');
   const auth = getAuth();
   const navigate = useNavigate();
@@ -54,7 +57,7 @@ function Auth() {
         </form>
         <div className="auth-toggle">
           {isSignUp ? (
-            <span>Already a subscriber? <a onClick={() => { setError(''); setIsSignUp(false); }}>Sign in</a></span>
+            <span>Already have an account? <a onClick={() => { setError(''); setIsSignUp(false); }}>Sign in</a></span>
           ) : (
             <span>Need an account? <a onClick={() => { setError(''); setIsSignUp(true); }}>Create one</a></span>
           )}

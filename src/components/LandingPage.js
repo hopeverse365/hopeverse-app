@@ -12,6 +12,7 @@ function LandingPage() {
           <div className="logo">HopeVerse</div>
           <nav>
             <a href="/help" onClick={(e) => { e.preventDefault(); navigate('/help'); }}>Get Help Now</a>
+            <button className="lp-nav-signin" onClick={() => navigate('/auth?mode=signin')}>Sign In</button>
             <button onClick={() => navigate('/auth')}>Get Started</button>
           </nav>
         </div>
@@ -25,6 +26,10 @@ function LandingPage() {
         <div className="lp-cta">
           <button className="lp-btn-primary" onClick={() => navigate('/auth')}>Get Started Free</button>
         </div>
+        <p className="lp-signin-line">
+          Already have an account?{' '}
+          <a href="/auth?mode=signin" onClick={(e) => { e.preventDefault(); navigate('/auth?mode=signin'); }}>Sign in</a>
+        </p>
         <p className="lp-cta-note">Free to use. Premium has a 7-day free trial.</p>
         <p className="lp-help-line">
           In crisis or need someone to talk to? <a href="/help" onClick={(e) => { e.preventDefault(); navigate('/help'); }}>Get help right now</a>

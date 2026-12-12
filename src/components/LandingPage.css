@@ -185,3 +185,19 @@
 @media (max-width: 600px) {
   .hero h1 { font-size: 34px; }
 }
+
+/* Sign-in entry points for people who already have an account */
+.lp-nav-signin {
+  background: transparent !important;
+  border: 1px solid currentColor !important;
+  margin-right: 8px;
+}
+.lp-signin-line {
+  margin-top: 14px;
+  font-size: 17px;
+}
+.lp-signin-line a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
