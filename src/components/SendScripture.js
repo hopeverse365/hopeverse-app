@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { trackMessageCreated } from "../analytics";
+import { verseCardUrl } from "../verseCard";
+import { freshPhoto, photoUrl } from "../moods";
+import { isSubscribed, startSubscription } from "../subscription";
+import SubscriptionTerms from "./SubscriptionTerms";
 
 const API = "https://backend-six-umber-a9178a93vs.vercel.app/api/generate";
 
@@ -46,10 +50,6 @@ const OPENERS = {
   "Birthday": "Happy Birthday! What a gift your life is to everyone around you.",
 };
 
-const MUSIC = "https://www.youtube.com/results?search_query=peaceful+worship+music";
-function isSubscribed() {
-  try { return window.localStorage.getItem("hopeverse_subscribed") === "yes"; } catch (e) { return false; }
-}
 function getSends() {
   try { return parseInt(window.localStorage.getItem("hopeverse_sends") || "0", 10); } catch (e) { return 0; }
 }
@@ -62,53 +62,6 @@ function getSavedName() {
 function saveName(name) {
   try { window.localStorage.setItem("hopeverse_sender_name", name); } catch (e) {}
 }
-function BeachScene() {
-  return (
-    <img src="https://images.pexels.com/photos/31054101/pexels-photo-31054101.jpeg?auto=compress\u0026cs=tinysrgb\u0026w=1200" alt="Golden sunset over calm ocean" style={{ width: "100%", height: "180px", objectFit: "cover", borderRadius: "8px" }} />
-  );
-}
-function RiverScene() {
-  return (
-    <svg viewBox="0 0 600 200" style={{ width: "100%", height: "160px", borderRadius: "8px" }}>
-      <defs>
-        <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#bde0d8" />
-          <stop offset="1" stopColor="#eaf6f0" />
-        </linearGradient>
-        <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#7ec8d3" />
-          <stop offset="1" stopColor="#3f8fa3" />
-        </linearGradient>
-      </defs>
-      <rect x="0" y="0" width="600" height="200" fill="url(#sky2)" />
-      <ellipse cx="90" cy="90" rx="140" ry="90" fill="#4a7c4e" opacity="0.85" />
-      <ellipse cx="500" cy="80" rx="150" ry="95" fill="#3d6b42" opacity="0.85" />
-      <path d="M0,150 Q150,120 300,150 T600,150 L600,200 L0,200 Z" fill="url(#riv)" />
-    </svg>
-  );
-}
-function FlowerScene() {
-  return (
-    <svg viewBox="0 0 600 200" style={{ width: "100%", height: "160px", borderRadius: "8px" }}>
-      <defs>
-        <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#cfe8ff" />
-          <stop offset="1" stopColor="#f3f9e8" />
-        </linearGradient>
-        <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#9bc46a" />
-          <stop offset="1" stopColor="#6fa04a" />
-        </linearGradient>
-      </defs>
-      <rect x="0" y="0" width="600" height="90" fill="url(#sky3)" />
-      <rect x="0" y="90" width="600" height="110" fill="url(#grass)" />
-      <circle cx="80" cy="120" r="7" fill="#ffd6e8" />
-      <circle cx="150" cy="150" r="6" fill="#fff3b0" />
-      <circle cx="230" cy="115" r="7" fill="#e8c8ff" />
-    </svg>
-  );
-}
-const SCENES = [BeachScene];
 
 function SendScripture({ user }) {
   const navigate = useNavigate();
@@ -123,12 +76,13 @@ function SendScripture({ user }) {
   const [mode, setMode] = useState("Scripture");
   const [verse, setVerse] = useState(null);
   const [opener, setOpener] = useState("");
-  const [sceneIndex, setSceneIndex] = useState(0);
+  const [cardPhoto, setCardPhoto] = useState(null);
   const [copied, setCopied] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [aiMessage, setAiMessage] = useState(null);
   const [paywall, setPaywall] = useState(false);
   const [billing, setBilling] = useState("annual");
+  const [cardUrl, setCardUrl] = useState("");
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const buildPlainMessage = () => {
@@ -140,20 +94,25 @@ function SendScripture({ user }) {
       "\"" + verse.v + "\"\n\u2014 " + verse.r + "\n\n" +
       "Hold on to these words today. You are loved, you are thought of, and you are never alone.\n\n" +
       "Thinking of you,\n" + form.senderName +
-      "\n\nListen to some peaceful worship music: " + MUSIC +
+      "\n\nOpen your verse card (with music): " + cardUrl +
       "\n\nSent with HopeVerse"
     );
   };
 
   const handleGenerate = async (e) => {
     e.preventDefault();
-    if (!isSubscribed() && getSends() >= 3) { setPaywall(true); return; }
+    if (!isSubscribed() && getSends() >= 1) { setPaywall(true); return; }
     saveName(form.senderName);
     setGenerating(true);
     setAiMessage(null);
     const verses = (mode === "Inspiration" ? INSPIRATION : LIBRARY)[form.occasion];
     const pick = verses[Math.floor(Math.random() * verses.length)];
     setVerse(pick);
+    // The preview here and the recipient's verse card share one freshly picked photo.
+    const photo = freshPhoto();
+    setCardPhoto(photo);
+    const url = verseCardUrl({ verse: pick.v, reference: pick.r, to: form.recipientName, from: form.senderName, photo });
+    setCardUrl(url);
     setOpener(mode === "Inspiration" && form.occasion === "Prayer Support" ? "I am standing with you and thinking of you every day." : OPENERS[form.occasion]);
     let source = "library";
     try {
@@ -168,6 +127,9 @@ function SendScripture({ user }) {
           occasion: form.occasion,
           situation: form.situation,
           senderName: form.senderName || "A friend",
+          // Quote the same verse the verse card shows.
+          verse: pick.v,
+          reference: pick.r,
         }),
         signal: controller.signal,
       });
@@ -176,11 +138,10 @@ function SendScripture({ user }) {
         const data = await resp.json();
         if (data && data.message) {
           source = "ai";
-          setAiMessage(data.message + "\n\nListen to some peaceful worship music: " + MUSIC + "\n\nSent with HopeVerse");
+          setAiMessage(data.message + "\n\nOpen your verse card (with music): " + url + "\n\nSent with HopeVerse");
         }
       }
     } catch (err) { }
-    setSceneIndex(Math.floor(Math.random() * SCENES.length));
     setCopied(false);
     setGenerating(false);
     trackMessageCreated(source);
@@ -205,13 +166,9 @@ function SendScripture({ user }) {
     navigator.clipboard.writeText(finalMessage).then(() => setCopied(true));
   };
 
-  const handleSubscribe = () => {
-    window.location.href = billing === "annual"
-      ? "https://buy.stripe.com/dRm00kdn4cVMdrNgRnds402"
-      : "https://buy.stripe.com/cNieVe82K3lcgDZdFbds401";
+  const handleSubscribe = async () => {
+    if ((await startSubscription(billing, user)) === 'active') setPaywall(false);
   };
-
-  const Scene = SCENES[sceneIndex];
 
   return (
     <div>
@@ -229,7 +186,7 @@ function SendScripture({ user }) {
           <h2>Send Personalized Scripture</h2>
           {paywall ? (
             <div style={{ textAlign: "center", padding: "20px 0" }}>
-              <h3 style={{ color: "#f2ede4" }}>You have used your 3 free messages</h3>
+              <h3 style={{ color: "#f2ede4" }}>You have used your 1 free message</h3>
               <p style={{ marginTop: "15px", lineHeight: "1.6" }}>Subscribe for unlimited personalized scripture messages.</p>
 
               <div style={{ display: "inline-flex", alignItems: "center", gap: "14px", marginTop: "20px" }}>
@@ -255,20 +212,21 @@ function SendScripture({ user }) {
 
               {billing === "annual" ? (
                 <div style={{ marginTop: "16px" }}>
-                  <div style={{ display: "inline-block", background: "#f2ede4", color: "#121212", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase", padding: "4px 12px", borderRadius: "20px", marginBottom: "10px" }}>Save 48%</div>
-                  <div style={{ fontFamily: "Georgia, serif", fontSize: "2rem", color: "#f2ede4" }}>$49.99<span style={{ fontSize: "0.9rem", color: "#9c9689" }}>/year</span></div>
-                  <div style={{ fontSize: "0.8rem", color: "#9c9689", marginTop: "4px" }}>that's just $4.17/month</div>
+                  <div style={{ display: "inline-block", background: "#f2ede4", color: "#121212", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "1px", textTransform: "uppercase", padding: "4px 12px", borderRadius: "20px", marginBottom: "10px" }}>Save 42%</div>
+                  <div style={{ fontFamily: "Georgia, serif", fontSize: "2rem", color: "#f2ede4" }}>$69.99<span style={{ fontSize: "0.9rem", color: "#9c9689" }}>/year</span></div>
+                  <div style={{ fontSize: "0.8rem", color: "#9c9689", marginTop: "4px" }}>that's just $5.83/month</div>
                 </div>
               ) : (
-                <div style={{ marginTop: "16px", fontFamily: "Georgia, serif", fontSize: "2rem", color: "#f2ede4" }}>$7.99<span style={{ fontSize: "0.9rem", color: "#9c9689" }}>/month</span></div>
+                <div style={{ marginTop: "16px", fontFamily: "Georgia, serif", fontSize: "2rem", color: "#f2ede4" }}>$9.99<span style={{ fontSize: "0.9rem", color: "#9c9689" }}>/month</span></div>
               )}
 
               <p style={{ marginTop: "15px", fontSize: "13px", color: "#888", lineHeight: "1.6" }}>
-                {billing === "annual" ? "Best value. Cancel anytime. No hidden fees." : "True $7.99 Month-to-Month Peace. Cancel anytime with one tap. No hidden annual traps."}
+                {billing === "annual" ? "Free for 7 days, then $69.99 a year. Renews automatically. Cancel anytime before the trial ends and you pay nothing." : "Free for 7 days, then $9.99 a month. Renews automatically. Cancel anytime before the trial ends and you pay nothing."}
               </p>
               <button style={{ marginTop: "20px" }} onClick={handleSubscribe} data-track-conversion>
-                {billing === "annual" ? "Subscribe — Best Value" : "Subscribe for $7.99/month"}
+                {billing === "annual" ? "Start 7-Day Free Trial" : "Start 7-Day Free Trial"}
               </button>
+              <SubscriptionTerms />
               <p style={{ marginTop: "16px", fontSize: "11px", color: "#555", lineHeight: "1.6" }}>
                 Price shown reflects current pricing and may change in the future. Existing subscribers will always be notified in advance of any change.
               </p>
@@ -309,7 +267,7 @@ function SendScripture({ user }) {
                 <textarea name="situation" value={form.situation} onChange={handleChange} placeholder="e.g. her surgery next week" />
               </div>
               <button type="submit" disabled={generating}>
-                {generating ? "Writing your message..." : "Create Scripture Message"}
+                {generating ? "Writing your message..." : (mode === "Inspiration" ? "Create Inspiration Message" : "Create Scripture Message")}
               </button>
             </form>
           ) : (
@@ -317,7 +275,7 @@ function SendScripture({ user }) {
               <div className="success-message">
                 Your message is ready! {aiMessage ? "Personally written just for them." : "From our library."}
               </div>
-              <Scene />
+              <img src={photoUrl(cardPhoto, 1200)} alt="" style={{ width: "100%", height: "180px", objectFit: "cover", borderRadius: "8px" }} />
               <div style={{ marginTop: "20px", padding: "25px", background: "#1a1a1a", borderRadius: "4px", border: "1px solid #2a2a2a" }}>
                 <p style={{ fontSize: "15px", color: "#cfc9bd" }}>For {form.recipientName},</p>
                 <p style={{ marginTop: "12px", lineHeight: "1.7", color: "#f2ede4" }}>
@@ -345,6 +303,7 @@ function SendScripture({ user }) {
                 {form.recipientEmail && <button onClick={handleEmail}>Send by Email</button>}
                 {form.recipientPhone && <button onClick={handleText}>Send by Text</button>}
                 <button onClick={handleCopy}>{copied ? "Copied!" : "Copy Message"}</button>
+                <a href={cardUrl} target="_blank" rel="noopener noreferrer"><button type="button">Preview Verse Card</button></a>
                 <button onClick={() => setVerse(null)} style={{ background: "#999" }}>Send Another</button>
               </div>
             </div>

@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkhopeverse_frontend=self.webpackChunkhopeverse_frontend||[]).push([[339],{339(a,e,n){n.d(e,{LocalNotifications:()=>s});var d,o=n(403);!function(a){a[a.Sunday=1]="Sunday",a[a.Monday=2]="Monday",a[a.Tuesday=3]="Tuesday",a[a.Wednesday=4]="Wednesday",a[a.Thursday=5]="Thursday",a[a.Friday=6]="Friday",a[a.Saturday=7]="Saturday"}(d||(d={}));const s=(0,o.F3)("LocalNotifications",{web:()=>n.e(640).then(n.bind(n,640)).then(a=>new a.LocalNotificationsWeb)})}}]);
+//# sourceMappingURL=339.b550d70e.chunk.js.map

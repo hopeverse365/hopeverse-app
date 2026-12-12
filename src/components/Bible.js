@@ -1,14 +1,13 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { collection, getDocs, doc, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../firebase';
+import { safeId } from '../saved';
+import { displayRef } from '../i18n';
 import './Bible.css';
 
 const OT_COUNT = 39;
-
-function safeId(book, chapter, verse) {
-  return `${book.replace(/\s+/g, '_')}_${chapter}_${verse}`;
-}
+const HINT_SEEN_KEY = 'hopeverse_bible_saved_once';
 
 function parseReference(query, books) {
   const trimmed = query.trim();
@@ -57,30 +56,54 @@ function Bible({ user }) {
 
   const books = useMemo(() => (bible ? Object.keys(bible) : []), [bible]);
 
+  // Tapping a verse saves it to Saved Verses; a short message confirms each tap.
+  const [toast, setToast] = useState(null);
+  const toastTimer = useRef(null);
+  const [savedOnce, setSavedOnce] = useState(() => {
+    try { return window.localStorage.getItem(HINT_SEEN_KEY) === 'yes'; } catch (e) { return false; }
+  });
+
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
+
+  const showToast = useCallback((next) => {
+    clearTimeout(toastTimer.current);
+    setToast({ ...next, key: Date.now() });
+    toastTimer.current = setTimeout(() => setToast(null), 3500);
+  }, []);
+
   const toggleHighlight = useCallback((book, chapter, verse, text) => {
     if (!user) return;
     const id = safeId(book, chapter, verse);
     const ref = doc(db, 'users', user.uid, 'highlights', id);
     const isHighlighted = highlights.has(id);
+    const label = displayRef(book, chapter, verse);
     const next = new Set(highlights);
     if (isHighlighted) {
       next.delete(id);
       setHighlights(next);
+      showToast({ kind: 'removed', text: `Removed ${label} from Saved` });
       deleteDoc(ref).catch(() => {
         setHighlights((prev) => new Set(prev).add(id));
+        showToast({ kind: 'error', text: `Couldn\u2019t remove ${label}. Please try again.` });
       });
     } else {
       next.add(id);
       setHighlights(next);
+      showToast({ kind: 'saved', text: `Saved ${label}` });
+      if (!savedOnce) {
+        setSavedOnce(true);
+        try { window.localStorage.setItem(HINT_SEEN_KEY, 'yes'); } catch (e) {}
+      }
       setDoc(ref, { book, chapter: Number(chapter), verse, text, createdAt: serverTimestamp() }).catch(() => {
         setHighlights((prev) => {
           const rollback = new Set(prev);
           rollback.delete(id);
           return rollback;
         });
+        showToast({ kind: 'error', text: `Couldn\u2019t save ${label}. Please try again.` });
       });
     }
-  }, [user, highlights]);
+  }, [user, highlights, savedOnce, showToast]);
 
   const openBook = (book) => {
     setSelectedBook(book);
@@ -201,6 +224,12 @@ function Bible({ user }) {
             <div>
               <button className="bible-back" onClick={() => setView('chapters')}>&larr; {selectedBook}</button>
               <h3 className="bible-section-heading">{selectedBook} {selectedChapter}</h3>
+              {user && (
+                <p className={`bible-save-hint ${savedOnce ? 'quiet' : ''}`}>
+                  <span className="bible-save-hint-heart" aria-hidden="true">&#9825;</span>
+                  <span>Tap a verse to save it to your <a onClick={() => navigate('/saved')}>Saved Verses</a>. Tap again to remove it.</span>
+                </p>
+              )}
               <div className="bible-verses">
                 {verseEntries.map((v) => {
                   const verseNum = String(v);
@@ -212,7 +241,13 @@ function Bible({ user }) {
                       key={verseNum}
                       className={`bible-verse ${isHighlighted ? 'highlighted' : ''} ${jumpVerse === verseNum ? 'jump-target' : ''}`}
                       onClick={() => toggleHighlight(selectedBook, selectedChapter, verseNum, text)}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleHighlight(selectedBook, selectedChapter, verseNum, text); } }}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={isHighlighted}
+                      aria-label={`${displayRef(selectedBook, selectedChapter, verseNum)}${isHighlighted ? ', saved' : ''}`}
                     >
+                      {isHighlighted && <span className="bible-verse-saved" aria-hidden="true">&#9829;</span>}
                       <span className="bible-verse-num">{verseNum}</span> {text}
                     </p>
                   );
@@ -227,6 +262,15 @@ function Bible({ user }) {
                 )}
               </div>
               {!user && <p className="bible-signin-note">Sign in to save highlights permanently.</p>}
+              <div className="bible-toast-region" aria-live="polite">
+                {toast && (
+                  <div key={toast.key} className={`bible-toast ${toast.kind}`}>
+                    {toast.kind === 'saved' && <span className="bible-toast-heart" aria-hidden="true">&#9829;</span>}
+                    <span>{toast.text}</span>
+                    {toast.kind === 'saved' && <a onClick={() => navigate('/saved')}>View saved</a>}
+                  </div>
+                )}
+              </div>
             </div>
           )}
 

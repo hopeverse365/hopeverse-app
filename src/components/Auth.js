@@ -22,7 +22,10 @@ function Auth() {
       } else {
         await signInWithEmailAndPassword(auth, email, password);
       }
-      navigate('/dashboard');
+      // Preserve "subscribe now" intent from the landing page (?next=subscribe) through signup,
+      // so the Dashboard can send them straight to checkout instead of just showing the app.
+      const params = new URLSearchParams(window.location.search);
+      navigate(params.get('next') === 'subscribe' ? '/dashboard?subscribe=1' : '/dashboard');
     } catch (err) {
       setError(err.message);
     }

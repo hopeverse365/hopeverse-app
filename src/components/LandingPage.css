@@ -25,6 +25,19 @@
   color: #f2ede4;
 }
 
+.lp-btn-secondary {
+  background: transparent;
+  color: #f2ede4;
+  border: 1px solid #9c9689;
+  padding: 10px 24px;
+  font-size: 0.9rem;
+}
+
+.lp-btn-secondary:hover {
+  background: #f2ede4;
+  color: #121212;
+}
+
 .lp-cta-note {
   margin-top: 14px;
   font-size: 0.8rem;

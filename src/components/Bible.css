@@ -30,3 +30,29 @@
 .bible-search-result:hover { background: #202020; }
 .bible-search-ref { display: block; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #cfc9bd; margin-bottom: 6px; }
 .bible-search-snippet { color: #f2ede4; line-height: 1.6; }
+
+/* Tap-to-save: hint, saved marker, and a short confirmation message. */
+.bible-save-hint { display: flex; align-items: center; gap: 8px; margin: -4px 0 16px; padding: 10px 14px; border: 1px solid #2f2a20; border-radius: 4px; background: #1d1a15; color: #cfc9bd; font-size: 14px; line-height: 1.5; }
+.bible-save-hint a { color: #e6cf9f; text-decoration: underline; cursor: pointer; }
+.bible-save-hint-heart { color: #c9a96e; font-size: 16px; }
+.bible-save-hint.quiet { padding: 0; border: none; background: none; color: #8a8378; font-size: 13px; }
+
+.bible-verse.highlighted { box-shadow: inset 2px 0 0 #c9a96e; }
+.bible-verse:focus-visible { outline: 1px solid #c9a96e; }
+.bible-verse-saved { color: #c9a96e; font-size: 13px; margin-right: 6px; }
+
+.bible-toast-region { position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; pointer-events: none; z-index: 200; padding: 0 16px; }
+.bible-toast { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 12px 18px; border-radius: 30px; background: #f2ede4; color: #121212; font-size: 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); pointer-events: auto; animation: bible-toast-in 0.25s ease both; }
+.bible-toast.removed { background: #2a2a2a; color: #f2ede4; }
+.bible-toast.error { background: #3d2a2a; color: #f2d9d9; }
+.bible-toast a { color: #121212; font-weight: 600; text-decoration: underline; cursor: pointer; white-space: nowrap; }
+.bible-toast-heart { color: #a8823f; }
+
+@keyframes bible-toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bible-toast { animation: none; }
+}

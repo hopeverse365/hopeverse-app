@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkhopeverse_frontend=self.webpackChunkhopeverse_frontend||[]).push([[842],{842(e,s,n){n.d(s,{BrowserWeb:()=>t});var o=n(403);class t extends o.E_{constructor(){super(),this._lastWindow=null}async open(e){this._lastWindow=window.open(e.url,e.windowName||"_blank")}async close(){return new Promise((e,s)=>{null!=this._lastWindow?(this._lastWindow.close(),this._lastWindow=null,e()):s("No active window to close!")})}}new t}}]);
+//# sourceMappingURL=842.700eeebd.chunk.js.map
