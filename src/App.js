@@ -4,6 +4,7 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './firebase';
 import { trackPageview, trackReturningUser } from './analytics';
 import LandingPage from './components/LandingPage';
+import BackButton from './components/BackButton';
 import Auth from './components/Auth';
 import Dashboard from './components/Dashboard';
 import SendScripture from './components/SendScripture';
@@ -81,6 +82,7 @@ function App() {
       <Router>
         <PageTracker />
         <NativeBridge user={user} />
+        <BackButton user={user} />
         {/* One shared player: started from the welcome screen, controlled on the dashboard. */}
       <audio ref={welcomeAudioRef} loop preload={showWelcome ? 'auto' : 'metadata'} playsInline>
         <source src="/audio/welcome-piano.m4a" type="audio/mp4" />
