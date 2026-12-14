@@ -4,6 +4,7 @@ import { deleteUser, EmailAuthProvider, reauthenticateWithCredential } from 'fir
 import { collection, getDocs, doc, deleteDoc } from 'firebase/firestore';
 import { db } from '../firebase';
 import { disablePush } from '../push';
+import { isNative } from '../native';
 
 // Lets someone permanently delete their HopeVerse account and personal data
 // (Apple requires this in any app that lets people create an account).
@@ -72,8 +73,9 @@ function DeleteAccount({ user }) {
       <p><strong>Delete your HopeVerse account?</strong></p>
       <p style={{ marginTop: 8, lineHeight: 1.5 }}>
         This permanently removes your account, saved verses, candles and reminders. It cannot be undone.
-        If you have a paid subscription, cancel it first using the link in your Stripe receipt email,
-        or email contact@authenticliving365.com and we will cancel it for you.
+        {isNative
+          ? 'If you have a subscription, cancel it first in Settings > Apple ID > Subscriptions, or Apple will keep billing you.'
+          : 'If you have a paid subscription, cancel it first using the link in your Stripe receipt email, or email contact@authenticliving365.com and we will cancel it for you.'}
       </p>
       {step === 'password' && (
         <input

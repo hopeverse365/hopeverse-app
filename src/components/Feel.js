@@ -7,6 +7,7 @@ import { isSubscribed, startSubscription, restoreSubscription } from '../subscri
 import './Feel.css';
 import { isNative } from '../native';
 import SubscriptionTerms from './SubscriptionTerms';
+import { askAiConsent } from '../aiConsent';
 
 const REFLECT_API = 'https://backend-six-umber-a9178a93vs.vercel.app/api/reflect';
 
@@ -29,6 +30,7 @@ function addMoodUse() {
 }
 
 async function fetchReflection(feeling, text, reference, lang) {
+  if (feeling && !askAiConsent()) return null;
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 9000);

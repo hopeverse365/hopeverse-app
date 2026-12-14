@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { askAiConsent } from "../aiConsent";
 import { useNavigate } from "react-router-dom";
 import { trackMessageCreated } from "../analytics";
 import { verseCardUrl } from "../verseCard";
@@ -117,6 +118,7 @@ function SendScripture({ user }) {
     let source = "library";
     try {
       if (mode === "Inspiration") throw new Error("library");
+      if (!askAiConsent()) throw new Error("library");
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 15000);
       const resp = await fetch(API, {
