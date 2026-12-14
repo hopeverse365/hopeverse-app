@@ -3,7 +3,7 @@ import { isNative, openExternal } from '../native';
 
 // Apple requires a subscription screen to link its Terms of Use (EULA) and Privacy Policy.
 const EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
-const PRIVACY = 'https://hopeverse365app.com/privacy.html';
+const PRIVACY = 'https://backend-six-umber-a9178a93vs.vercel.app/privacy.html';
 
 function SubscriptionTerms() {
   const open = (url) => (e) => { e.preventDefault(); openExternal(url); };
