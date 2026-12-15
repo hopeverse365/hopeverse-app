@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { askAiConsent } from "../aiConsent";
+import { aiHeaders } from "../aiHeaders";
 import { useNavigate } from "react-router-dom";
 import { trackMessageCreated } from "../analytics";
 import { verseCardUrl } from "../verseCard";
@@ -123,7 +124,7 @@ function SendScripture({ user }) {
       const timer = setTimeout(() => controller.abort(), 15000);
       const resp = await fetch(API, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: await aiHeaders(),
         body: JSON.stringify({
           recipientName: form.recipientName,
           occasion: form.occasion,

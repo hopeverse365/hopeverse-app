@@ -8,6 +8,7 @@ import './Feel.css';
 import { isNative } from '../native';
 import SubscriptionTerms from './SubscriptionTerms';
 import { askAiConsent } from '../aiConsent';
+import { aiHeaders } from '../aiHeaders';
 
 const REFLECT_API = 'https://backend-six-umber-a9178a93vs.vercel.app/api/reflect';
 
@@ -36,7 +37,7 @@ async function fetchReflection(feeling, text, reference, lang) {
     const timer = setTimeout(() => controller.abort(), 9000);
     const resp = await fetch(REFLECT_API, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: await aiHeaders(),
       body: JSON.stringify({ feeling, verse: text, reference, lang }),
       signal: controller.signal,
     });
