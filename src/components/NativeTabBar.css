@@ -19,7 +19,7 @@
 .hv-tab.active .hv-tab-icon { filter: none; opacity: 1; }
 /* A small back button at the top of pages that aren't tabs (iPhone app). */
 .hv-back-top {
-  position: fixed; z-index: 1000; left: 10px; top: calc(env(safe-area-inset-top, 0px) + 8px);
+  position: fixed; z-index: 1000; left: 10px; top: 8px; /* the app already starts below the clock (contentInset: always) */
   display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px 0 10px;
   border: 0; border-radius: 999px; background: rgba(17, 17, 17, 0.85); color: #efe7d8;
   font: 600 16px/1 system-ui, -apple-system, sans-serif; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -29,5 +29,6 @@
 html.hv-native, html.hv-native body { -webkit-touch-callout: none; overscroll-behavior: none; }
 html.hv-native button, html.hv-native a, html.hv-native .hv-tab { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 
-/* Dark strip behind the iPhone clock/battery so page text never scrolls under it */
-html.hv-native body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #121212; z-index: 999; pointer-events: none; }
+/* Dark strip behind the iPhone clock/battery so page text never scrolls under it.
+   The app's top edge is already just below the clock (contentInset: always), so the strip sits above it. */
+html.hv-native body::before { content: ""; position: fixed; top: calc(-1 * env(safe-area-inset-top, 0px)); left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #121212; z-index: 999; pointer-events: none; }
