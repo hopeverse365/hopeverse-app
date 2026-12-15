@@ -231,13 +231,13 @@ function Dashboard({ user, audioRef }) {
           <div className="dash-logo">HopeVerse</div>
           <nav className="dash-nav">
             {!isNative && <a onClick={() => navigate('/feel')}>{t('nav.feel')}</a>}
-            <a onClick={() => navigate('/saved')}>{t('nav.saved')}</a>
+            {!isNative && <a onClick={() => navigate('/saved')}>{t('nav.saved')}</a>}
             {!isNative && <a onClick={() => navigate('/bible')}>{t('nav.bible')}</a>}
-            <a onClick={() => navigate('/send-scripture')}>{t('nav.send')}</a>
+            {!isNative && <a onClick={() => navigate('/send-scripture')}>{t('nav.send')}</a>}
             {!isNative && <a onClick={() => navigate('/prayer-requests')}>{t('nav.prayers')}</a>}
             {!isNative && <a onClick={() => navigate('/rosary')}>{t('nav.rosary')}</a>}
-            <a onClick={() => navigate('/help')}>{t('nav.help')}</a>
-            <a onClick={handleLogout}>{t('nav.logout')}</a>
+            {!isNative && <a onClick={() => navigate('/help')}>{t('nav.help')}</a>}
+            {!isNative && <a onClick={handleLogout}>{t('nav.logout')}</a>}
             <LangToggle />
           </nav>
         </header>
@@ -378,6 +378,13 @@ function Dashboard({ user, audioRef }) {
           </div>
         )}
       </section>
+
+      {isNative && (
+        <section className="dash-account">
+          <p className="dash-account-email">Signed in as {user?.email}</p>
+          <button className="dash-account-signout" onClick={handleLogout}>{t('nav.logout')}</button>
+        </section>
+      )}
 
       <DeleteAccount user={user} />
     </div>
