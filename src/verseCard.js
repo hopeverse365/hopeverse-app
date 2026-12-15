@@ -3,6 +3,11 @@
 // sent to one when the page loads.
 
 import { freshPhoto, SCENES } from './moods';
+import { isNative } from './native';
+
+// In the iPhone app the page's own address is capacitor-style and can't be opened by
+// someone else, so card links always point at the public website.
+const PUBLIC_SITE = 'https://hopeverse365app.com';
 
 function toBase64Url(str) {
   const bytes = new TextEncoder().encode(str);
@@ -19,7 +24,7 @@ function fromBase64Url(str) {
 // { verse, reference, to, from, lang, photo } -> https://.../card#...
 export function verseCardUrl({ verse, reference, to, from, lang = 'en', photo = freshPhoto() }) {
   const payload = { v: verse, r: reference, t: to || '', f: from || '', p: photo, l: lang };
-  return `${window.location.origin}/card#${toBase64Url(JSON.stringify(payload))}`;
+  return `${isNative ? PUBLIC_SITE : window.location.origin}/card#${toBase64Url(JSON.stringify(payload))}`;
 }
 
 export function readVerseCard(hash) {

@@ -7,6 +7,7 @@ import { verseCardUrl } from "../verseCard";
 import { freshPhoto, photoUrl } from "../moods";
 import { isSubscribed, startSubscription } from "../subscription";
 import SubscriptionTerms from "./SubscriptionTerms";
+import { isNative, openExternal } from "../native";
 
 const API = "https://backend-six-umber-a9178a93vs.vercel.app/api/generate";
 
@@ -306,7 +307,7 @@ function SendScripture({ user }) {
                 {form.recipientEmail && <button onClick={handleEmail}>Send by Email</button>}
                 {form.recipientPhone && <button onClick={handleText}>Send by Text</button>}
                 <button onClick={handleCopy}>{copied ? "Copied!" : "Copy Message"}</button>
-                <a href={cardUrl} target="_blank" rel="noopener noreferrer"><button type="button">Preview Verse Card</button></a>
+                <a href={cardUrl} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (isNative) { e.preventDefault(); openExternal(cardUrl); } }}><button type="button">Preview Verse Card</button></a>
                 <button onClick={() => setVerse(null)} style={{ background: "#999" }}>Send Another</button>
               </div>
             </div>
