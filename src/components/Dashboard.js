@@ -257,7 +257,7 @@ function Dashboard({ user, audioRef }) {
             ))}
           </div>
           <p className="dash-verse" lang={lang}>&ldquo;{itemText}&rdquo;</p>
-          <p className="dash-verse-ref">{itemSource}</p>
+          {itemSource && itemSource !== 'Unknown' && <p className="dash-verse-ref">{itemSource}</p>}
           <div className="dash-verse-actions">
             {isVerse && (
               <button className={`dash-save ${verseSaved ? 'saved' : ''}`} onClick={toggleSaveVerse} aria-pressed={verseSaved}>

@@ -131,7 +131,7 @@ async function scheduleNative(prefs) {
       notifications.push({
         id: day * 100 + index + 1,
         title: index > 0 ? TITLES[lang].later : (item.kind === 'scripture' ? TITLES[lang].verse : TITLES[lang].quote),
-        body: `"${item.text[lang]}" — ${sourceOf(item, lang)}`,
+        body: sourceOf(item, lang) && sourceOf(item, lang) !== 'Unknown' ? `"${item.text[lang]}" — ${sourceOf(item, lang)}` : `"${item.text[lang]}"`,
         schedule: { at, allowWhileIdle: true },
         extra: { url: index === 0 ? '/dashboard' : '/feel' },
       });
