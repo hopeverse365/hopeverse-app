@@ -35,7 +35,7 @@ function TrialGate({ user }) {
   const restore = async () => {
     setMessage('Checking your subscription…');
     const result = await restoreSubscription(user);
-    if (result !== 'restored') setMessage(result === 'not_found' ? 'No subscription found for this Apple ID or account.' : 'We couldn’t check right now. Please try again in a minute.');
+    if (result !== 'restored') setMessage(result === 'not_found' ? 'No subscription found for this Apple Account.' : 'We couldn’t check right now. Please try again in a minute.');
   };
 
   const chosen = PLANS[plan];
