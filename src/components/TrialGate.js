@@ -10,7 +10,7 @@ import './TrialGate.css';
 // iPhone app: the whole app needs an active subscription (or Apple's 7-day free trial).
 // Shown right after sign-up/sign-in to anyone who has neither.
 const PLANS = {
-  annual: { label: 'Yearly', price: '$69.99 a year', sub: 'just $5.83 a month · save 42%' },
+  annual: { label: 'Yearly', price: '$69.99 a year', sub: 'just $5.83 a month', badge: 'SAVE 42%' },
   monthly: { label: 'Monthly', price: '$9.99 a month', sub: 'cancel anytime' },
 };
 
@@ -53,6 +53,7 @@ function TrialGate({ user }) {
         <div className="gate-plans">
           {Object.entries(PLANS).map(([key, p]) => (
             <button key={key} type="button" className={'gate-plan' + (plan === key ? ' selected' : '')} onClick={() => setPlan(key)}>
+              {p.badge && <span className="gate-plan-badge">{p.badge}</span>}
               <span className="gate-plan-label">{p.label}</span>
               <span className="gate-plan-price">{p.price}</span>
               <span className="gate-plan-sub">{p.sub}</span>
