@@ -31,6 +31,22 @@ export async function hasAppleEntitlement() {
   }
 }
 
+// Whether this Apple ID can still get the 7-day free trial: true, false, or null if unknown.
+export async function appleTrialEligible() {
+  if (!isNative) return null;
+  try {
+    const { NativePurchases, PURCHASE_TYPE } = await plugin();
+    const { products } = await NativePurchases.getProducts({ productIdentifiers: OUR_IDS, productType: PURCHASE_TYPE.SUBS });
+    const p = (products || []).find((x) => x.identifier === APPLE_PRODUCTS.annual) || (products || [])[0];
+    if (!p || p.introEligibility == null) return null;
+    if (p.introEligibility === 1) return false;
+    if (p.introEligibility === 2) return true;
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
+
 // Shows Apple's own payment sheet. Resolves 'active', 'cancelled' or 'error'.
 export async function buyApple(plan) {
   if (!isNative) return 'error';

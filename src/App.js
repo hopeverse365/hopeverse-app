@@ -18,7 +18,8 @@ import Feel from './components/Feel';
 import Saved from './components/Saved';
 import VerseCard from './components/VerseCard';
 import { LangProvider } from './i18n';
-import { syncSubscription } from './subscription';
+import { syncSubscription, isSubscribed, SUBSCRIPTION_CHANGED } from './subscription';
+import TrialGate from './components/TrialGate';
 import { isNative, onAppResume } from './native';
 import { listenForReminderTaps } from './push';
 import './App.css';
@@ -59,6 +60,16 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [showWelcome, setShowWelcome] = useState(false);
   const welcomeAudioRef = useRef(null);
+  // iPhone app: the whole app needs a subscription or Apple's free trial. 'checking' until the
+  // first check after sign-in finishes, so paying people never see the trial screen flash.
+  const [access, setAccess] = useState(isNative ? 'checking' : 'open');
+
+  useEffect(() => {
+    if (!isNative) return undefined;
+    const update = () => setAccess((a) => (a === 'checking' ? a : isSubscribed() ? 'open' : 'locked'));
+    window.addEventListener(SUBSCRIPTION_CHANGED, update);
+    return () => window.removeEventListener(SUBSCRIPTION_CHANGED, update);
+  }, []);
 
   useEffect(() => {
     onAuthStateChanged(auth, (currentUser) => {
@@ -67,13 +78,20 @@ function App() {
         const lastSeen = localStorage.getItem('hopeverse_last_welcome');
         const today = new Date().toDateString();
         setShowWelcome(lastSeen !== today);
-        syncSubscription(currentUser);
+        const checked = syncSubscription(currentUser);
+        if (isNative) {
+          const done = () => setAccess(isSubscribed() ? 'open' : 'locked');
+          // Don't keep someone waiting forever if the App Store or server is slow.
+          Promise.race([checked, new Promise((r) => setTimeout(r, 8000))]).then(done, done);
+        }
+      } else if (isNative) {
+        setAccess('checking');
       }
       setLoading(false);
     });
   }, []);
 
-  if (loading) {
+  if (loading || (user && access === 'checking')) {
     return <div className="loading">Loading HopeVerse...</div>;
   }
 
@@ -92,7 +110,9 @@ function App() {
           <Route path="/help" element={<Help />} />
           <Route path="/success" element={<Success user={user} />} />
           <Route path="/card" element={<VerseCard />} />
-          {!user ? (
+          {user && access === 'locked' ? (
+            <Route path="*" element={<TrialGate user={user} />} />
+          ) : !user ? (
             <>
               <Route path="/" element={<LandingPage />} />
               <Route path="/auth" element={<Auth />} />
