@@ -5,7 +5,8 @@
 	"ios": {
 		"contentInset": "always",
 		"backgroundColor": "#121212",
-		"scheme": "HopeVerse"
+		"scheme": "HopeVerse",
+		"allowsLinkPreview": false
 	},
 	"plugins": {
 		"SplashScreen": {
