@@ -1,4 +1,4 @@
-.gate-page { min-height: 100vh; background: #121212; color: #f2ede4; display: flex; justify-content: center; padding: calc(env(safe-area-inset-top) + 32px) 20px 40px; box-sizing: border-box; }
+.gate-page { min-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); background: #121212; color: #f2ede4; display: flex; justify-content: center; padding: 32px 20px 40px; box-sizing: border-box; }
 .gate-card { width: 100%; max-width: 420px; text-align: center; }
 .gate-logo { font-family: Georgia, serif; color: #d4af37; font-size: 22px; letter-spacing: 1px; margin-bottom: 18px; }
 .gate-title { font-family: Georgia, serif; font-size: 26px; line-height: 1.25; margin: 0 0 18px; }

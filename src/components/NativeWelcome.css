@@ -1,4 +1,4 @@
-.nw-page { min-height: 100vh; box-sizing: border-box; background: #121212; color: #f2ede4; display: flex; flex-direction: column; justify-content: space-between; padding: calc(env(safe-area-inset-top, 0px) + 48px) 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text-align: center; }
+.nw-page { min-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); box-sizing: border-box; background: #121212; color: #f2ede4; display: flex; flex-direction: column; justify-content: space-between; padding: 48px 28px 28px; text-align: center; }
 .nw-icon { width: 84px; height: 84px; border-radius: 20px; margin: 0 auto 16px; display: block; }
 .nw-logo { font-family: Georgia, serif; font-size: 36px; color: #d4af37; letter-spacing: 1px; }
 .nw-tag { font-family: Georgia, serif; font-style: italic; font-size: 19px; margin: 10px 0 28px; color: #e6dccb; }

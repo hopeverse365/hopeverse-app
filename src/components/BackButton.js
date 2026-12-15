@@ -21,7 +21,7 @@ function BackButton({ user }) {
     if (isNative) {
       // Room at the top for the small Back button.
       const prevTop = document.body.style.paddingTop;
-      document.body.style.paddingTop = '52px';
+      document.body.style.paddingTop = 'calc(52px + env(safe-area-inset-top, 0px))';
       return () => { document.body.style.paddingTop = prevTop; };
     }
     const prev = document.body.style.paddingBottom;

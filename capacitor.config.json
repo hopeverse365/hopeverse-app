@@ -3,7 +3,7 @@
   "appName": "HopeVerse",
   "webDir": "build",
   "ios": {
-    "contentInset": "always",
+    "contentInset": "never",
     "backgroundColor": "#121212",
     "scheme": "HopeVerse",
     "allowsLinkPreview": false
