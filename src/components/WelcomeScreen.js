@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isNative } from '../native';
 import { useNavigate } from 'react-router-dom';
 import { photoUrl, freshPhoto } from '../moods';
 
@@ -46,7 +47,7 @@ function WelcomeScreen({ onContinue, audioRef }) {
       <button className="welcome-button" onClick={handleReceivePeace}>
         {t('welcome.button')}
       </button>
-      <p className="welcome-microcopy">{t('welcome.micro')}</p>
+      <p className="welcome-microcopy">{isNative ? '' : t('welcome.micro')}</p>
     </div>
   );
 }

@@ -20,6 +20,8 @@ import VerseCard from './components/VerseCard';
 import { LangProvider } from './i18n';
 import { syncSubscription, isSubscribed, SUBSCRIPTION_CHANGED } from './subscription';
 import TrialGate from './components/TrialGate';
+import NativeTabBar from './components/NativeTabBar';
+import NativeWelcome from './components/NativeWelcome';
 import { isNative, onAppResume } from './native';
 import { listenForReminderTaps } from './push';
 import './App.css';
@@ -44,6 +46,11 @@ function NativeBridge({ user }) {
     let stopTaps = () => {};
     listenForReminderTaps(navigate).then((stop) => { stopTaps = stop; });
     import('@capacitor/splash-screen').then(({ SplashScreen }) => SplashScreen.hide()).catch(() => {});
+    import('@capacitor/status-bar').then(({ StatusBar, Style }) => StatusBar.setStyle({ style: Style.Dark })).catch(() => {});
+    document.documentElement.classList.add('hv-native');
+    // No pinch-zoom in the app (the website keeps it).
+    const vp = document.querySelector('meta[name=viewport]');
+    if (vp) vp.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover');
     return () => stopTaps();
   }, [navigate]);
   useEffect(() => {
@@ -101,6 +108,7 @@ function App() {
         <PageTracker />
         <NativeBridge user={user} />
         <BackButton user={user} />
+        {isNative && user && access === 'open' && !showWelcome && <NativeTabBar />}
         {/* One shared player: started from the welcome screen, controlled on the dashboard. */}
       <audio ref={welcomeAudioRef} loop preload={showWelcome ? 'auto' : 'metadata'} playsInline>
         <source src="/audio/welcome-piano.m4a" type="audio/mp4" />
@@ -114,7 +122,7 @@ function App() {
             <Route path="*" element={<TrialGate user={user} />} />
           ) : !user ? (
             <>
-              <Route path="/" element={<LandingPage />} />
+              <Route path="/" element={isNative ? <NativeWelcome /> : <LandingPage />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="*" element={<Navigate to="/" />} />
             </>

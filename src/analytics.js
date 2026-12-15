@@ -14,7 +14,7 @@ function send(type, props) {
       body: payload,
       credentials: 'omit',
       keepalive: true,
-    });
+    }).catch(() => {}); // offline is fine; never surface an error for analytics
   } catch (e) {}
 }
 

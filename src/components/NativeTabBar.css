@@ -1,0 +1,30 @@
+.hv-tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
+  display: flex; justify-content: space-around; align-items: stretch;
+  padding: 4px 4px env(safe-area-inset-bottom, 0px);
+  background: rgba(17, 17, 17, 0.97);
+  border-top: 1px solid rgba(239, 231, 216, 0.15);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.hv-tabbar .hv-tab {
+  flex: 1 1 0; min-width: 0; width: auto; margin: 0; padding: 4px 0; border-radius: 0; box-shadow: none; text-transform: none; letter-spacing: 0;
+  background: transparent !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: 52px; border: 0; background: transparent; color: #8d867a; cursor: pointer;
+  font: 500 11px/1.1 system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent;
+}
+.hv-tab-icon { font-size: 22px; line-height: 1; filter: grayscale(1); opacity: 0.75; }
+.hv-tabbar .hv-tab:hover, .hv-tabbar .hv-tab:focus { background: transparent !important; color: #8d867a; transform: none; }
+.hv-tabbar .hv-tab.active:hover, .hv-tabbar .hv-tab.active:focus { color: #d4af37; }
+.hv-tabbar .hv-tab.active { color: #d4af37; }
+.hv-tab.active .hv-tab-icon { filter: none; opacity: 1; }
+/* A small back button at the top of pages that aren't tabs (iPhone app). */
+.hv-back-top {
+  position: fixed; z-index: 1000; left: 10px; top: calc(env(safe-area-inset-top, 0px) + 8px);
+  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 14px 0 10px;
+  border: 0; border-radius: 999px; background: rgba(17, 17, 17, 0.85); color: #efe7d8;
+  font: 600 16px/1 system-ui, -apple-system, sans-serif; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.hv-back-top span { font-size: 24px; line-height: 0.7; margin-top: -2px; }
+/* Feel like an app, not a web page. */
+html.hv-native, html.hv-native body { -webkit-touch-callout: none; overscroll-behavior: none; }
+html.hv-native button, html.hv-native a, html.hv-native .hv-tab { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }

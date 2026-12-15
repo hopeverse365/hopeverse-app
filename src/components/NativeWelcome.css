@@ -1,0 +1,13 @@
+.nw-page { min-height: 100vh; box-sizing: border-box; background: #121212; color: #f2ede4; display: flex; flex-direction: column; justify-content: space-between; padding: calc(env(safe-area-inset-top, 0px) + 48px) 28px calc(env(safe-area-inset-bottom, 0px) + 28px); text-align: center; }
+.nw-icon { width: 84px; height: 84px; border-radius: 20px; margin: 0 auto 16px; display: block; }
+.nw-logo { font-family: Georgia, serif; font-size: 36px; color: #d4af37; letter-spacing: 1px; }
+.nw-tag { font-family: Georgia, serif; font-style: italic; font-size: 19px; margin: 10px 0 28px; color: #e6dccb; }
+.nw-list { list-style: none; padding: 0; margin: 0 auto; max-width: 320px; text-align: left; }
+.nw-list li { padding: 9px 0 9px 28px; position: relative; font-size: 16px; border-bottom: 1px solid rgba(239,231,216,0.08); }
+.nw-list li::before { content: '\2713'; position: absolute; left: 2px; color: #d4af37; }
+.nw-actions { display: flex; flex-direction: column; gap: 12px; max-width: 360px; width: 100%; margin: 28px auto 0; }
+.nw-primary, .nw-secondary { min-height: 52px; border-radius: 14px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.nw-primary { background: #d4af37; color: #121212; border: 0; }
+.nw-secondary { background: transparent; color: #f2ede4; border: 1.5px solid rgba(239,231,216,0.35); }
+.nw-note { font-size: 13px; color: #b9b2a5; margin: 2px 0 0; }
+.nw-help { background: none; border: 0; color: #d4af37; text-decoration: underline; font-size: 14px; margin-top: 4px; cursor: pointer; }

@@ -4,6 +4,7 @@ import { getAuth, signOut } from 'firebase/auth';
 import { isPushSupported, enablePush, disablePush, savePushPrefs, loadPushState, DEFAULT_REMINDER_TIMES } from '../push';
 import { isNative } from '../native';
 import DeleteAccount from './DeleteAccount';
+import { manageAppleSubscription } from '../iap';
 import SubscriptionTerms from './SubscriptionTerms';
 import { MOODS, PHOTO_POOL, photoUrl, freshPhoto } from '../moods';
 import { safeId, saveVerse, unsaveVerse, loadSaved } from '../saved';
@@ -229,12 +230,12 @@ function Dashboard({ user, audioRef }) {
         <header className="dash-header">
           <div className="dash-logo">HopeVerse</div>
           <nav className="dash-nav">
-            <a onClick={() => navigate('/feel')}>{t('nav.feel')}</a>
+            {!isNative && <a onClick={() => navigate('/feel')}>{t('nav.feel')}</a>}
             <a onClick={() => navigate('/saved')}>{t('nav.saved')}</a>
-            <a onClick={() => navigate('/bible')}>{t('nav.bible')}</a>
+            {!isNative && <a onClick={() => navigate('/bible')}>{t('nav.bible')}</a>}
             <a onClick={() => navigate('/send-scripture')}>{t('nav.send')}</a>
-            <a onClick={() => navigate('/prayer-requests')}>{t('nav.prayers')}</a>
-            <a onClick={() => navigate('/rosary')}>{t('nav.rosary')}</a>
+            {!isNative && <a onClick={() => navigate('/prayer-requests')}>{t('nav.prayers')}</a>}
+            {!isNative && <a onClick={() => navigate('/rosary')}>{t('nav.rosary')}</a>}
             <a onClick={() => navigate('/help')}>{t('nav.help')}</a>
             <a onClick={handleLogout}>{t('nav.logout')}</a>
             <LangToggle />
@@ -318,7 +319,12 @@ function Dashboard({ user, audioRef }) {
 
       <section className="dash-subscribe">
         {subscribed ? (
-          <div className="dash-subscribe-active">{t('sub.active')}</div>
+          <div className="dash-subscribe-active">
+            {isNative ? 'Your HopeVerse subscription is active. Thank you.' : t('sub.active')}
+            {isNative && (
+              <p className="dash-restore"><a onClick={() => manageAppleSubscription()}>Manage or cancel subscription</a></p>
+            )}
+          </div>
         ) : (
           <div>
             <h2 className="dash-subscribe-heading">{t('sub.heading')}</h2>
