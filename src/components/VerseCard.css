@@ -1,0 +1,67 @@
+/* Shared verse card (/card). Builds on Feel.css: same photo, shade and card. */
+
+.card-main {
+  padding-top: 20px;
+}
+
+.card-card {
+  margin-top: 6vh;
+}
+
+.card-from {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #e4ddcf;
+}
+
+.card-music {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 32px;
+  padding: 11px 24px;
+  font-size: 0.82rem;
+  border-color: rgba(242, 237, 228, 0.45);
+}
+
+.card-music.playing {
+  border-color: #c9a96e;
+  color: #e6cf9f;
+}
+
+.card-music.playing:hover {
+  background: #c9a96e;
+  color: #121212;
+}
+
+.card-music-icon {
+  font-size: 0.7rem;
+  letter-spacing: -2px;
+}
+
+.card-invalid {
+  margin: 12vh auto 40px;
+  max-width: 420px;
+  color: #e4ddcf;
+  line-height: 1.7;
+}
+
+.card-cta {
+  color: #cfc9bd;
+  font-size: 0.9rem;
+}
+
+.card-cta p {
+  margin-bottom: 14px;
+}
+
+.card-cta button {
+  background: #f2ede4;
+  color: #121212;
+}
+
+.card-cta button:hover {
+  background: transparent;
+  color: #f2ede4;
+}

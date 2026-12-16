@@ -5,6 +5,7 @@ import { db } from '../firebase';
 import { PRAYERS, MYSTERIES, todaysMystery } from './rosaryContent';
 import RosaryBeads from './RosaryBeads';
 import './FullRosary.css';
+import { tapFeedback } from '../native';
 
 function dateStr(d) {
   return d.toISOString().slice(0, 10);
@@ -77,6 +78,7 @@ function FullRosary({ user, onExit }) {
   };
 
   const advance = useCallback(() => {
+    tapFeedback();
     setStepIndex((i) => Math.min(i + 1, steps.length - 1));
   }, [steps.length]);
 

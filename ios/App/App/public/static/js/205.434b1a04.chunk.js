@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkhopeverse_frontend=self.webpackChunkhopeverse_frontend||[]).push([[205],{205(e,n,p){const s=(0,p(403).F3)("App",{web:()=>p.e(551).then(p.bind(p,551)).then(e=>new e.AppWeb)});p.d(n,["App",0,s])}}]);
+//# sourceMappingURL=205.434b1a04.chunk.js.map

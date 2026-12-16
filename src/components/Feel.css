@@ -1,0 +1,397 @@
+/* "How do you feel?" page. Colors and fonts match Dashboard.css; the one
+   accent is a soft gold (#c9a96e), used sparingly for active/saved states. */
+
+.feel-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  color: #f2ede4;
+  background-color: #121212;
+  overflow-x: hidden;
+}
+
+.feel-bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: feel-bg-in 1.2s ease both, feel-drift 40s ease-in-out infinite alternate;
+}
+
+.feel-shade {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0.55) 0%, rgba(12, 12, 12, 0.45) 35%, rgba(12, 12, 12, 0.88) 100%);
+}
+
+@keyframes feel-bg-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes feel-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.08); }
+}
+
+.feel-header,
+.feel-main {
+  position: relative;
+  z-index: 1;
+}
+
+.feel-header {
+  /* App.css gives every <header> a solid sticky bar; these sit over a photo. */
+  position: relative;
+  top: auto;
+  background: transparent;
+  border-bottom: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 60px;
+}
+
+.feel-logo {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 300;
+  letter-spacing: 3px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.feel-nav {
+  display: flex;
+  gap: 32px;
+}
+
+.feel-nav a {
+  color: #f2ede4;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.feel-nav a:hover {
+  color: #f2ede4;
+}
+
+/* Sits over a photo, so match the nav links. The active language keeps its gold underline. */
+.feel-nav .lang-toggle,
+.feel-nav .lang-toggle button {
+  color: #f2ede4;
+}
+
+.feel-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 100px;
+  text-align: center;
+}
+
+.feel-intro {
+  padding: 60px 0 40px;
+}
+
+.feel-eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #cfc9bd;
+  margin-bottom: 18px;
+}
+
+.feel-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 3rem;
+  line-height: 1.2;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+.feel-card {
+  padding: 48px 48px 36px;
+  margin-bottom: 56px;
+  background: rgba(18, 18, 18, 0.42);
+  border: 1px solid rgba(242, 237, 228, 0.12);
+  border-radius: 4px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: feel-card-in 0.8s ease both;
+}
+
+@keyframes feel-card-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.feel-card-mood {
+  font-size: 0.72rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #cfc9bd;
+  margin-bottom: 28px;
+  overflow-wrap: anywhere;
+}
+
+.feel-verse {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.45;
+  color: #f2ede4;
+}
+
+.feel-ref {
+  margin-top: 24px;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #cfc9bd;
+}
+
+.feel-rule {
+  width: 40px;
+  height: 1px;
+  background: #c9a96e;
+  margin: 32px auto 28px;
+}
+
+.feel-reflection {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #e4ddcf;
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 3.4em;
+}
+
+.feel-reflection.pending {
+  color: #9c9689;
+  font-style: italic;
+  animation: feel-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes feel-pulse {
+  50% { opacity: 0.45; }
+}
+
+.feel-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.feel-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  font-size: 0.8rem;
+  border-color: rgba(242, 237, 228, 0.45);
+}
+
+.feel-action.saved {
+  border-color: #c9a96e;
+  color: #e6cf9f;
+}
+
+.feel-action.saved:hover {
+  background: #c9a96e;
+  color: #121212;
+}
+
+.feel-heart {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.feel-picker-label {
+  font-size: 0.72rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #cfc9bd;
+  margin-bottom: 20px;
+}
+
+.feel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.feel-chip {
+  padding: 9px 20px;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(242, 237, 228, 0.3);
+  background: rgba(18, 18, 18, 0.3);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.feel-chip:hover {
+  background: #f2ede4;
+  color: #121212;
+}
+
+.feel-chip.active {
+  border-color: #c9a96e;
+  color: #e6cf9f;
+}
+
+.feel-form {
+  display: flex;
+  gap: 10px;
+  max-width: 520px;
+  margin: 28px auto 0;
+}
+
+.feel-form input {
+  flex: 1;
+  background: rgba(18, 18, 18, 0.55);
+  border: 1px solid rgba(242, 237, 228, 0.25);
+  border-radius: 30px;
+  padding: 12px 20px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+}
+
+.feel-form input::placeholder {
+  color: #9c9689;
+}
+
+.feel-form input:focus {
+  outline: none;
+  border-color: #c9a96e;
+}
+
+.feel-form button {
+  white-space: nowrap;
+  background: #f2ede4;
+  color: #121212;
+}
+
+.feel-form button:hover {
+  background: transparent;
+  color: #f2ede4;
+}
+
+.feel-form button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.feel-crisis {
+  max-width: 560px;
+  margin: 0 auto 32px;
+  padding: 18px 22px;
+  border: 1px solid rgba(201, 169, 110, 0.6);
+  background: rgba(18, 18, 18, 0.7);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.feel-crisis a {
+  color: #e6cf9f;
+  text-decoration: underline;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feel-bg,
+  .feel-card,
+  .feel-reflection.pending {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .feel-header {
+    padding: 28px 24px;
+  }
+  .feel-nav {
+    gap: 18px;
+  }
+  .feel-intro {
+    padding: 40px 0 28px;
+  }
+  .feel-title {
+    font-size: 2.2rem;
+  }
+  .feel-card {
+    padding: 36px 22px 28px;
+  }
+  .feel-verse {
+    font-size: 1.5rem;
+  }
+  .feel-form {
+    flex-direction: column;
+  }
+}
+
+/* Free-limit card (3 free feelings, separate from Send Scripture's 3) */
+.feel-paywall-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1.3;
+  margin-bottom: 16px;
+}
+
+.feel-paywall-copy {
+  color: #e4ddcf;
+  line-height: 1.7;
+  max-width: 480px;
+  margin: 0 auto 28px;
+}
+
+.feel-paywall-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.feel-paywall-primary {
+  background: #f2ede4;
+  color: #121212;
+}
+
+.feel-paywall-primary:hover {
+  background: transparent;
+  color: #f2ede4;
+}
+
+.feel-paywall-note {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  color: #9c9689;
+}
+
+.feel-paywall-note a {
+  color: #cfc9bd;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.feel-left {
+  margin-bottom: 16px;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: #9c9689;
+}

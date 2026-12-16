@@ -5,6 +5,7 @@ import {
   updateDoc, doc, arrayUnion, arrayRemove, serverTimestamp,
 } from 'firebase/firestore';
 import { db } from '../firebase';
+import Candle, { Flame, isBurning } from './Candle';
 import './PrayerRequests.css';
 
 function timeAgo(ts) {
@@ -17,7 +18,38 @@ function timeAgo(ts) {
   return `${Math.floor(secs / 86400)}d ago`;
 }
 
+// Apple requires community posts to have a way to report and block, and a
+// basic filter. Hidden posts and blocked people are remembered on this device.
+const HIDDEN_KEY = 'hopeverse_hidden_posts';
+const BLOCKED_KEY = 'hopeverse_blocked_authors';
+const BAD_WORDS = ['fuck', 'shit', 'bitch', 'cunt', 'nigger', 'faggot', 'whore', 'slut', 'porn', 'dick', 'pussy', 'asshole', 'bastard', 'retard'];
+function readSet(key) {
+  try { return new Set(JSON.parse(window.localStorage.getItem(key) || '[]')); } catch (e) { return new Set(); }
+}
+function writeSet(key, set) {
+  try { window.localStorage.setItem(key, JSON.stringify([...set])); } catch (e) {}
+}
+function hasBadWords(text) {
+  const lower = text.toLowerCase();
+  return BAD_WORDS.some((w) => new RegExp(`\\b${w}`).test(lower));
+}
+
 function PrayerRequests({ user }) {
+  const [hidden, setHidden] = useState(() => readSet(HIDDEN_KEY));
+  const [blocked, setBlocked] = useState(() => readSet(BLOCKED_KEY));
+  const [formError, setFormError] = useState('');
+
+  const reportPost = (req) => {
+    const next = new Set(hidden); next.add(req.id); setHidden(next); writeSet(HIDDEN_KEY, next);
+    const subject = encodeURIComponent('Report a Prayer Wall post');
+    const body = encodeURIComponent(`Post ID: ${req.id}\nTitle: ${req.title}\n\nWhat is wrong with this post?\n`);
+    window.location.href = `mailto:contact@authenticliving365.com?subject=${subject}&body=${body}`;
+  };
+  const blockAuthor = (req) => {
+    if (!req.authorUid) return;
+    const next = new Set(blocked); next.add(req.authorUid); setBlocked(next); writeSet(BLOCKED_KEY, next);
+  };
+
   const navigate = useNavigate();
   const [title, setTitle] = useState('');
   const [details, setDetails] = useState('');
@@ -36,6 +68,11 @@ function PrayerRequests({ user }) {
   const handleCreate = async (e) => {
     e.preventDefault();
     if (!user) return;
+    setFormError('');
+    if (hasBadWords(`${title} ${details} ${authorName}`)) {
+      setFormError('Please keep posts kind and free of offensive language.');
+      return;
+    }
     setSubmitting(true);
     try {
       await addDoc(collection(db, 'prayerRequests'), {
@@ -80,6 +117,8 @@ function PrayerRequests({ user }) {
         </div>
       </header>
       <div className="container">
+        <Candle user={user} />
+
         <div className="card">
           <h2>Prayer Requests</h2>
           <p>Share what's on your heart, and stand in prayer with others in the community.</p>
@@ -96,6 +135,8 @@ function PrayerRequests({ user }) {
               <label>Your Name (optional — leave blank to stay anonymous)</label>
               <input type="text" placeholder="Your name" value={authorName} onChange={(e) => setAuthorName(e.target.value)} />
             </div>
+            {formError && <p style={{ color: '#e88' }}>{formError}</p>}
+            <p style={{ fontSize: 12, opacity: 0.6, margin: '6px 0 10px' }}>Posts are public to HopeVerse members. Please be kind: offensive posts are removed and their authors blocked.</p>
             <button type="submit" disabled={submitting}>{submitting ? 'Sharing...' : 'Share Prayer Request'}</button>
           </form>
         </div>
@@ -104,9 +145,26 @@ function PrayerRequests({ user }) {
           <h3 className="pw-wall-heading">Community Prayer Wall</h3>
           {requests === null && <p className="pw-loading">Loading prayer requests...</p>}
           {requests && requests.length === 0 && <p className="pw-loading">No prayer requests yet — be the first to share.</p>}
-          {requests && requests.map((req) => {
+          {requests && requests.filter((req) => !hidden.has(req.id) && !(req.authorUid && blocked.has(req.authorUid))).map((req) => {
             const prayed = (req.prayedByUids || []).includes(user && user.uid);
             const count = (req.prayedByUids || []).length;
+            if (req.kind === 'candle') {
+              return (
+                <div key={req.id} className="pw-card pw-candle">
+                  <Flame small lit={isBurning(req.createdAt)} />
+                  <div className="pw-candle-body">
+                    <span className="pw-card-meta">{req.authorName} lit a candle &middot; {timeAgo(req.createdAt)}</span>
+                    <span className="pw-card-title">{req.title}</span>
+                    <button className={`pw-pray-btn ${prayed ? 'active' : ''}`} onClick={() => togglePray(req)}>
+                      🙏 {prayed ? 'Praying' : 'Pray with them'} {count > 0 ? `(${count})` : ''}
+                    </button>
+                    {req.authorUid !== (user && user.uid) && (
+                      <span style={{ marginLeft: 12, fontSize: 12, opacity: 0.6, cursor: 'pointer', textDecoration: 'underline' }} onClick={() => reportPost(req)}>Report</span>
+                    )}
+                  </div>
+                </div>
+              );
+            }
             return (
               <div key={req.id} className="pw-card">
                 <div className="pw-card-header">
@@ -117,6 +175,14 @@ function PrayerRequests({ user }) {
                 <button className={`pw-pray-btn ${prayed ? 'active' : ''}`} onClick={() => togglePray(req)}>
                   🙏 {prayed ? 'Praying' : 'Pray for this'} {count > 0 ? `(${count})` : ''}
                 </button>
+                {req.authorUid !== (user && user.uid) && (
+                  <div style={{ marginTop: 8, fontSize: 12, opacity: 0.6 }}>
+                    <span style={{ cursor: 'pointer', textDecoration: 'underline' }} onClick={() => reportPost(req)}>Report</span>
+                    {req.authorUid && (
+                      <span style={{ cursor: 'pointer', textDecoration: 'underline', marginLeft: 14 }} onClick={() => blockAuthor(req)}>Block this person</span>
+                    )}
+                  </div>
+                )}
               </div>
             );
           })}
