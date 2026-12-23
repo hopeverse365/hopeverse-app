@@ -1,0 +1,22 @@
+{
+  "appId": "com.hopeverse365.app",
+  "appName": "HopeVerse",
+  "webDir": "build",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#121212",
+    "scheme": "HopeVerse",
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "launchShowDuration": 0,
+      "backgroundColor": "#121212",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#d4a857"
+    }
+  }
+}

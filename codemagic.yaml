@@ -1,0 +1,48 @@
+# Builds the HopeVerse iPhone app on Codemagic's cloud Macs and uploads it to
+# App Store Connect (TestFlight). The web app is already built into
+# ios/App/App/public, so no web build is needed here.
+workflows:
+  ios-release:
+    name: HopeVerse iPhone release
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: HopeVerse API key
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.hopeverse365.app
+      vars:
+        APP_STORE_APPLE_ID: 6846122620
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install Capacitor packages (the Xcode project uses them)
+        script: npm ci --ignore-scripts
+      - name: Set up signing
+        script: xcode-project use-profiles
+      - name: Increment build number
+        script: |
+          cd ios/App
+          LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          TF=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" 2>/dev/null || echo 0)
+          [ "$TF" -gt "$LATEST" ] 2>/dev/null && LATEST=$TF
+          NEXT=$((LATEST + 1))
+          # Codemagic's own build counter, in case the App Store lookup above returned nothing
+          [ "${PROJECT_BUILD_NUMBER:-0}" -gt "$NEXT" ] 2>/dev/null && NEXT=$PROJECT_BUILD_NUMBER
+          [ "$NEXT" -lt 2 ] && NEXT=2
+          echo "Using build number $NEXT"
+          agvtool new-version -all $NEXT
+      - name: Build the app
+        script: |
+          xcode-project build-ipa \
+            --project ios/App/App.xcodeproj \
+            --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false

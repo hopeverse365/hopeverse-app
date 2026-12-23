@@ -1,0 +1,22 @@
+.gate-page { min-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); background: #121212; color: #f2ede4; display: flex; justify-content: center; padding: 32px 20px 40px; box-sizing: border-box; }
+.gate-card { width: 100%; max-width: 420px; text-align: center; }
+.gate-logo { font-family: Georgia, serif; color: #d4af37; font-size: 22px; letter-spacing: 1px; margin-bottom: 18px; }
+.gate-title { font-family: Georgia, serif; font-size: 26px; line-height: 1.25; margin: 0 0 18px; }
+.gate-list { list-style: none; padding: 0; margin: 0 0 22px; text-align: left; }
+.gate-list li { padding: 7px 0 7px 26px; position: relative; font-size: 15px; }
+.gate-list li::before { content: '\2713'; position: absolute; left: 0; color: #d4af37; }
+.gate-plans { display: flex; gap: 10px; margin: 14px 0 16px; }
+.gate-plan { flex: 1; background: #1e1e1e; border: 2px solid #333; border-radius: 12px; padding: 14px 8px; color: inherit; display: flex; flex-direction: column; gap: 4px; cursor: pointer; font: inherit; position: relative; }
+.gate-plan.selected { border-color: #d4af37; background: #26221a; }
+.gate-plan:hover { background: #1e1e1e; color: #f2ede4; }
+.gate-plan.selected:hover { background: #26221a; color: #f2ede4; }
+.gate-plan-label { font-weight: 700; font-size: 15px; }
+.gate-plan-price { font-size: 17px; font-weight: 600; }
+.gate-plan-sub { font-size: 12px; color: #b9b2a5; }
+.gate-start { width: 100%; background: #d4af37; color: #121212; border: 0; border-radius: 12px; padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer; }
+.gate-start:disabled { opacity: 0.6; }
+.gate-note { font-size: 13px; color: #b9b2a5; margin: 12px 0 0; line-height: 1.5; }
+.gate-link { background: none; border: 0; color: #d4af37; text-decoration: underline; font: inherit; padding: 0; cursor: pointer; }
+
+/* Gold savings badge sitting on the top edge of the Yearly box. The billed price stays the biggest price (Apple 3.1.2). */
+.gate-plan-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #d4af37; color: #121212; font-size: 12px; font-weight: 800; letter-spacing: 1px; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }

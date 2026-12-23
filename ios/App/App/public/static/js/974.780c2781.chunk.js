@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkhopeverse_frontend=self.webpackChunkhopeverse_frontend||[]).push([[974],{974(e,n,s){const h=(0,s(403).F3)("SplashScreen",{web:()=>s.e(484).then(s.bind(s,484)).then(e=>new e.SplashScreenWeb)});s.d(n,["SplashScreen",0,h])}}]);
+//# sourceMappingURL=974.780c2781.chunk.js.map

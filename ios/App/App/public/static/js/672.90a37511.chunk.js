@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkhopeverse_frontend=self.webpackChunkhopeverse_frontend||[]).push([[672],{672(e,n,r){const s=(0,r(403).F3)("Browser",{web:()=>r.e(842).then(r.bind(r,842)).then(e=>new e.BrowserWeb)});r.d(n,["Browser",0,s])}}]);
+//# sourceMappingURL=672.90a37511.chunk.js.map

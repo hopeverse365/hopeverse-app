@@ -1,0 +1,90 @@
+/* Saved verses page. Shares header/background styles with Feel.css. */
+
+.saved-shade {
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0.6) 0%, rgba(12, 12, 12, 0.9) 45%, rgba(12, 12, 12, 0.97) 100%);
+}
+
+.saved-empty {
+  color: #cfc9bd;
+  line-height: 1.7;
+}
+
+.saved-empty button {
+  margin-top: 24px;
+}
+
+.saved-heart {
+  color: #c9a96e;
+}
+
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.saved-card {
+  padding: 28px 32px 22px;
+  background: rgba(18, 18, 18, 0.55);
+  border: 1px solid rgba(242, 237, 228, 0.1);
+  border-left: 2px solid #c9a96e;
+  border-radius: 2px;
+}
+
+.saved-mood {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c9a96e;
+  margin-bottom: 12px;
+}
+
+.saved-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: #f2ede4;
+}
+
+.saved-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  gap: 12px;
+}
+
+.saved-ref {
+  font-size: 0.72rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #9c9689;
+}
+
+.saved-remove {
+  border: none;
+  padding: 4px 0;
+  font-size: 0.78rem;
+  color: #e6cf9f;
+  letter-spacing: 0.5px;
+}
+
+.saved-remove:hover {
+  background: none;
+  color: #9c9689;
+}
+
+.saved-remove:hover span {
+  opacity: 0.4;
+}
+
+@media (max-width: 640px) {
+  .saved-card {
+    padding: 22px 20px 18px;
+  }
+  .saved-text {
+    font-size: 1.15rem;
+  }
+}

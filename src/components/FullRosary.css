@@ -45,8 +45,9 @@
 }
 
 .rosary-mystery-btn.selected {
-  border-color: #f2ede4;
+  border-color: #d4af37;
   color: #f2ede4;
+  background: rgba(212, 175, 55, 0.12);
 }
 
 .rosary-today-tag {
@@ -55,7 +56,7 @@
   font-size: 0.62rem;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #7a7568;
+  color: #d4af37;
 }
 
 .rosary-select-who {
@@ -88,9 +89,10 @@
 }
 
 .rosary-begin-btn {
-  background: transparent;
-  border: 1px solid #f2ede4;
-  color: #f2ede4;
+  background: #d4af37;
+  border: 0;
+  color: #121212;
+  font-weight: 700;
   padding: 14px 30px;
   border-radius: 30px;
   font-size: 0.85rem;
@@ -116,28 +118,106 @@
 .rosary-pray {
   min-height: 100vh;
   width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
   background-color: #121212;
   color: #f2ede4;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 24px 40px;
+  padding: 12px 20px 150px;
   position: relative;
+}
+
+.rosary-pray-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 36px;
+}
+
+.rosary-exit {
+  font-size: 0.95rem;
+  color: #cfc9bd;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+
+.rosary-pray-mystery {
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #d4af37;
+}
+
+.rosary-progress {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: #2a2620;
+  margin: 8px 0 4px;
+  overflow: hidden;
+}
+
+.rosary-progress-fill {
+  height: 100%;
+  background: #d4af37;
+  transition: width 0.3s ease;
 }
 
 .rosary-svg {
   width: 100%;
-  max-width: 300px;
+  max-width: 250px;
+  max-height: 36vh;
   height: auto;
-  margin: 10px 0;
+  margin: 6px 0 2px;
+}
+
+.rb-pulse {
+  animation: rbPulse 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes rbPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.rosary-where {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f2ede4;
+  margin: 4px 0 6px;
+  text-align: center;
+}
+
+.rosary-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.rosary-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3a2e22;
+  border: 1px solid #5b412a;
+}
+
+.rosary-dots span.on {
+  background: #d4af37;
+  border-color: #d4af37;
 }
 
 .rosary-pray-content {
   max-width: 480px;
+  width: 100%;
   text-align: center;
-  cursor: pointer;
-  padding: 10px 12px;
-  min-height: 140px;
+  padding: 6px 4px;
 }
 
 .rosary-intro-title {
@@ -145,84 +225,126 @@
   font-weight: 400;
   font-size: 1.9rem;
   margin-bottom: 10px;
+  color: #d4af37;
 }
 
 .rosary-intro-intention {
-  font-size: 0.9rem;
-  color: #9c9689;
-  margin-bottom: 16px;
+  font-size: 0.95rem;
+  color: #cfc9bd;
+  margin-bottom: 14px;
 }
+
+.rosary-howto {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #e6dccb;
+  margin-top: 6px;
+}
+
+.rosary-howto strong { color: #d4af37; }
 
 .rosary-decade-title {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 400;
-  font-size: 1.5rem;
+  font-weight: 500;
+  font-size: 1.6rem;
+  color: #d4af37;
 }
 
 .rosary-decade-ref {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #7a7568;
-  margin: 8px 0 16px;
+  color: #9c9689;
+  margin: 6px 0 14px;
 }
 
 .rosary-decade-meditation {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   line-height: 1.6;
-  color: #cfc9bd;
+  color: #e6dccb;
 }
 
 .rosary-decade-tag {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #55503f;
-  margin-bottom: 14px;
+  color: #9c9689;
+  margin-bottom: 10px;
 }
 
 .rosary-prayer-block + .rosary-prayer-block {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid #202020;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #2a2620;
 }
 
 .rosary-prayer-label {
-  font-size: 0.68rem;
+  font-size: 0.8rem;
+  font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #7a7568;
-  margin-bottom: 10px;
+  color: #d4af37;
+  margin-bottom: 8px;
 }
 
 .rosary-prayer-text {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 300;
-  font-style: italic;
+  font-weight: 400;
   font-size: 1.3rem;
-  line-height: 1.6;
+  line-height: 1.55;
+  color: #f2ede4;
 }
 
 .rosary-streak {
-  margin-top: 18px;
-  font-size: 0.85rem;
+  margin: 12px 0 20px;
+  font-size: 0.95rem;
   letter-spacing: 1px;
-  color: #cfc9bd;
+  color: #d4af37;
 }
 
-.rosary-pray-nav {
-  margin-top: 20px;
+/* Big Back / Next buttons pinned to the bottom (above the iPhone tab bar). */
+.rosary-nav-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to top, #121212 75%, rgba(18, 18, 18, 0));
 }
 
-.rosary-pray-nav button {
-  background: transparent;
-  border: 1px solid #3a3a3a;
-  color: #9c9689;
-  padding: 8px 22px;
-  font-size: 0.75rem;
-  letter-spacing: 1px;
-  border-radius: 2px;
+html.hv-native .rosary-nav-bar {
+  bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: 12px;
+}
+
+.rosary-nav-bar button {
+  min-height: 54px;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
   cursor: pointer;
+}
+
+.rosary-nav-back {
+  flex: 0 0 34%;
+  max-width: 160px;
+  background: transparent;
+  color: #f2ede4;
+  border: 1.5px solid rgba(239, 231, 216, 0.35);
+}
+
+.rosary-nav-back:disabled { opacity: 0.35; }
+
+.rosary-nav-next {
+  flex: 1 1 auto;
+  max-width: 320px;
+  background: #d4af37;
+  color: #121212;
+  border: 0;
 }
