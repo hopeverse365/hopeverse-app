@@ -42,8 +42,8 @@ function TrialGate({ user }) {
   return (
     <div className="gate-page">
       <div className="gate-card">
-        <div className="gate-logo">HopeVerse</div>
-        <h1 className="gate-title">{eligible ? 'Try HopeVerse free for 7 days' : 'Continue with HopeVerse'}</h1>
+        <div className="gate-logo">HopeVerse<span className="hv-365">365</span></div>
+        <h1 className="gate-title">{eligible ? 'Try HopeVerse 365 free for 7 days' : 'Continue with HopeVerse'}</h1>
         <ul className="gate-list">
           <li>Daily verse and encouragement</li>
           <li>The full Bible, Rosary and Prayer Wall</li>

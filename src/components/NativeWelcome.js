@@ -9,7 +9,7 @@ function NativeWelcome() {
     <div className="nw-page">
       <div className="nw-top">
         <img className="nw-icon" src="/app-icon.png" alt="" onError={(e) => { e.target.style.display = 'none'; }} />
-        <div className="nw-logo">HopeVerse</div>
+        <div className="nw-logo">HopeVerse<span className="hv-365">365</span></div>
         <p className="nw-tag">Start each day with God.</p>
         <ul className="nw-list">
           <li>A verse picked for how you feel</li>

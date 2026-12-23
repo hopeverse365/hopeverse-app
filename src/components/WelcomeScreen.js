@@ -41,7 +41,7 @@ function WelcomeScreen({ onContinue, audioRef }) {
       <div className="welcome-bg" style={{ backgroundImage: `url(${photoUrl(photo)})` }} />
       <div className="welcome-shade" />
       <LangToggle className="welcome-lang" />
-      <p className="welcome-brand">HopeVerse</p>
+      <p className="welcome-brand">HopeVerse<span className="hv-365">365</span></p>
       <h1 className="welcome-heading">{t('welcome.heading1')}<br />{t('welcome.heading2')}</h1>
       <p className="welcome-subtext">{t('welcome.sub')}</p>
       <button className="welcome-button" onClick={handleReceivePeace}>

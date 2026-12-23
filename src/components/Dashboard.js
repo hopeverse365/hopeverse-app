@@ -228,7 +228,7 @@ function Dashboard({ user, audioRef }) {
         <div key={heroPhoto.id} className="dash-hero-bg" style={{ backgroundImage: `url(${photoUrl(heroPhoto.id)})` }} />
         <div className="dash-hero-shade" />
         <header className="dash-header">
-          <div className="dash-logo">HopeVerse</div>
+          <div className="dash-logo">HopeVerse<span className="hv-365">365</span></div>
           <nav className="dash-nav">
             {!isNative && <a onClick={() => navigate('/feel')}>{t('nav.feel')}</a>}
             {!isNative && <a onClick={() => navigate('/saved')}>{t('nav.saved')}</a>}

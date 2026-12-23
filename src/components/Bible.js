@@ -161,7 +161,7 @@ function Bible({ user }) {
   if (loadError) {
     return (
       <div>
-        <header><div className="header-content"><div className="logo">HopeVerse</div></div></header>
+        <header><div className="header-content"><div className="logo">HopeVerse<span className="hv-365">365</span></div></div></header>
         <div className="container"><div className="card">Could not load the Bible text. Please try again later.</div></div>
       </div>
     );
@@ -171,7 +171,7 @@ function Bible({ user }) {
     <div>
       <header>
         <div className="header-content">
-          <div className="logo">HopeVerse</div>
+          <div className="logo">HopeVerse<span className="hv-365">365</span></div>
           <nav>
             <a href="#" onClick={() => navigate('/dashboard')}>Dashboard</a>
           </nav>

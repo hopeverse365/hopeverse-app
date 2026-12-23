@@ -110,7 +110,7 @@ function PrayerRequests({ user }) {
     <div>
       <header>
         <div className="header-content">
-          <div className="logo">HopeVerse</div>
+          <div className="logo">HopeVerse<span className="hv-365">365</span></div>
           <nav>
             <a href="#" onClick={() => navigate('/dashboard')}>Dashboard</a>
           </nav>
