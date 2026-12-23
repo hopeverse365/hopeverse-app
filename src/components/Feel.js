@@ -202,7 +202,7 @@ function Feel({ user }) {
       <div className="feel-shade" />
 
       <header className="feel-header">
-        <div className="feel-logo" onClick={() => navigate('/dashboard')}>HopeVerse</div>
+        <div className="feel-logo" onClick={() => navigate('/dashboard')}>HopeVerse<span className="hv-365">365</span></div>
         <nav className="feel-nav">
           <a onClick={() => navigate('/dashboard')}>{t('nav.home')}</a>
           <a onClick={() => navigate('/saved')}>{t('nav.saved')}</a>

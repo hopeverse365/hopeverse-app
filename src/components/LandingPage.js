@@ -9,7 +9,7 @@ function LandingPage() {
     <div>
       <header>
         <div className="header-content">
-          <div className="logo">HopeVerse</div>
+          <div className="logo">HopeVerse<span className="hv-365">365</span></div>
           <nav>
             <a href="/help" onClick={(e) => { e.preventDefault(); navigate('/help'); }}>Get Help Now</a>
             <button className="lp-nav-signin" onClick={() => navigate('/auth?mode=signin')}>Sign In</button>

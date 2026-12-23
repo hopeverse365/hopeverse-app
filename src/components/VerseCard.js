@@ -54,7 +54,7 @@ function VerseCard() {
       </audio>
 
       <header className="feel-header card-header">
-        <div className="feel-logo" onClick={() => navigate('/')}>HopeVerse</div>
+        <div className="feel-logo" onClick={() => navigate('/')}>HopeVerse<span className="hv-365">365</span></div>
       </header>
 
       <main className="feel-main card-main">
